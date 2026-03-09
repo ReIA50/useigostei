@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestão de Campanhas de Tráfego | UseiGostei Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased min-h-screen">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Header / TopNavBar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-6 lg:px-10 py-3 bg-white dark:bg-background-dark/50 backdrop-blur-md sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary">
+<div class="size-6 flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">campaign</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight">UseiGostei Admin</h2>
+</div>
+<label class="hidden md:flex flex-col min-w-40 h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full overflow-hidden">
+<div class="text-slate-500 dark:text-slate-400 flex border-none bg-slate-100 dark:bg-slate-800 items-center justify-center pl-4">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:ring-0 text-sm font-normal px-3" placeholder="Buscar campanhas..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<nav class="hidden lg:flex items-center gap-8">
+<a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary dark:hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-primary text-sm font-bold" href="#">Campanhas</a>
+<a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary dark:hover:text-primary transition-colors" href="#">Relatórios</a>
+<a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary dark:hover:text-primary transition-colors" href="#">Configurações</a>
+</nav>
+<div class="flex items-center gap-4 border-l border-slate-200 dark:border-slate-800 pl-6">
+<button class="bg-primary hover:bg-primary/90 text-white flex items-center gap-2 px-4 h-10 rounded-lg text-sm font-bold transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>Criar Campanha</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-slate-200 dark:ring-slate-800" data-alt="Avatar do administrador do sistema" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA6cKCxa2Zd-Ripj3-8Ip2DnggWr0jMd2YClFXQqQy5Pn1Ud2gzk-7ksFkL-DnlMDOGCXp7HhynZnFouun7G_zrOSj8kGaSxT9hPwkgOrFxLfMxPy6wrmcR3fY1J1Y1S7tHHobWugk3zxplNZAiX3pV25HEHBPzAT3ZaqL9Jbt-0ykKZhvrnNfv6kvhegSUr4AkPVDJe_K91QcMGsWsDcm0HlmCTQcmXH9MdeC8xMYKYuf2IQpoHee8OTy_CDb1EmlOkrTJRyhDFDyS");'></div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto w-full p-6 lg:p-10 space-y-8">
+<!-- Header Section -->
+<div class="flex flex-wrap justify-between items-end gap-6">
+<div class="space-y-1">
+<h1 class="text-slate-900 dark:text-white text-4xl font-black tracking-tight">Gestão de Campanhas</h1>
+<p class="text-slate-500 dark:text-slate-400 text-base max-w-2xl">Acompanhe a performance das suas campanhas Amazon em tempo real. Gerencie links de tracking, origens de tráfego e comissões.</p>
+</div>
+</div>
+<!-- Dashboard Stats Summary -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-white dark:bg-slate-800/50 p-5 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col gap-1">
+<span class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Total de Cliques (30d)</span>
+<span class="text-2xl font-black text-slate-900 dark:text-white">42,892</span>
+<span class="text-emerald-500 text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span> +12.5% vs mês anterior
+                    </span>
+</div>
+<div class="bg-white dark:bg-slate-800/50 p-5 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col gap-1">
+<span class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Total Pedidos (30d)</span>
+<span class="text-2xl font-black text-slate-900 dark:text-white">1,458</span>
+<span class="text-emerald-500 text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span> +8.2% vs mês anterior
+                    </span>
+</div>
+<div class="bg-white dark:bg-slate-800/50 p-5 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col gap-1">
+<span class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Comissão Estimada</span>
+<span class="text-2xl font-black text-primary">R$ 8.245,30</span>
+<span class="text-slate-400 text-xs font-medium">Conversão média: 3.4%</span>
+</div>
+<div class="bg-white dark:bg-slate-800/50 p-5 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col gap-1">
+<span class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Campanhas Ativas</span>
+<span class="text-2xl font-black text-slate-900 dark:text-white">24</span>
+<span class="text-slate-400 text-xs font-medium">3 arquivadas este mês</span>
+</div>
+</div>
+<!-- Filters Section -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-wrap gap-3 items-center">
+<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 mr-2">
+<span class="material-symbols-outlined text-lg">filter_alt</span>
+<span class="text-sm font-bold">Filtros:</span>
+</div>
+<div class="relative inline-block text-left">
+<button class="flex items-center gap-2 rounded-lg bg-slate-100 dark:bg-slate-800 px-4 py-2 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="text-slate-700 dark:text-slate-200 text-sm font-medium">Status: Todas</span>
+<span class="material-symbols-outlined text-lg">expand_more</span>
+</button>
+</div>
+<div class="relative inline-block text-left">
+<button class="flex items-center gap-2 rounded-lg bg-slate-100 dark:bg-slate-800 px-4 py-2 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="text-slate-700 dark:text-slate-200 text-sm font-medium">Origem: Facebook Ads</span>
+<span class="material-symbols-outlined text-lg">expand_more</span>
+</button>
+</div>
+<div class="relative inline-block text-left">
+<button class="flex items-center gap-2 rounded-lg bg-slate-100 dark:bg-slate-800 px-4 py-2 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="text-slate-700 dark:text-slate-200 text-sm font-medium">Marketplace: BR</span>
+<span class="material-symbols-outlined text-lg">expand_more</span>
+</button>
+</div>
+<div class="ml-auto">
+<button class="text-primary text-sm font-bold flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-sm">refresh</span>
+                        Limpar Filtros
+                    </button>
+</div>
+</div>
+<!-- Campaigns Table -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+<th class="px-6 py-4 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider w-1/4">Nome da Campanha</th>
+<th class="px-4 py-4 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Source</th>
+<th class="px-4 py-4 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Medium</th>
+<th class="px-4 py-4 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Regra Tracking</th>
+<th class="px-4 py-4 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider text-right">Cliques</th>
+<th class="px-4 py-4 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider text-right">Pedidos</th>
+<th class="px-4 py-4 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider text-right">Comissão</th>
+<th class="px-4 py-4 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider text-center">Status</th>
+<th class="px-6 py-4 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider text-center">Ações</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-slate-900 dark:text-white font-bold text-sm">Promoção Black Friday 2024</span>
+<span class="text-slate-400 text-xs">Criado em 12 Out, 2024</span>
+</div>
+</td>
+<td class="px-4 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">Facebook</span>
+</td>
+<td class="px-4 py-4 text-slate-600 dark:text-slate-400 text-sm italic">cpc_ads</td>
+<td class="px-4 py-4 font-mono text-xs text-slate-500 dark:text-slate-400">bf_track_01</td>
+<td class="px-4 py-4 text-right text-slate-900 dark:text-white text-sm font-medium">12,450</td>
+<td class="px-4 py-4 text-right text-slate-900 dark:text-white text-sm font-medium">342</td>
+<td class="px-4 py-4 text-right text-primary text-sm font-bold">R$ 1.842,00</td>
+<td class="px-4 py-4 text-center">
+<span class="flex items-center justify-center gap-1.5 text-xs font-bold text-emerald-500">
+<span class="size-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Ativa
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-center gap-3">
+<button class="text-slate-400 hover:text-primary transition-colors" title="Editar">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="text-slate-400 hover:text-primary transition-colors" title="Analytics">
+<span class="material-symbols-outlined text-lg">bar_chart</span>
+</button>
+<button class="text-slate-400 hover:text-red-500 transition-colors" title="Arquivar">
+<span class="material-symbols-outlined text-lg">archive</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-slate-900 dark:text-white font-bold text-sm">Influencers - Tech Review</span>
+<span class="text-slate-400 text-xs">Criado em 05 Out, 2024</span>
+</div>
+</td>
+<td class="px-4 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-pink-100 dark:bg-pink-900/40 text-pink-700 dark:text-pink-300">Instagram</span>
+</td>
+<td class="px-4 py-4 text-slate-600 dark:text-slate-400 text-sm italic">story_link</td>
+<td class="px-4 py-4 font-mono text-xs text-slate-500 dark:text-slate-400">influ_tech_22</td>
+<td class="px-4 py-4 text-right text-slate-900 dark:text-white text-sm font-medium">8,920</td>
+<td class="px-4 py-4 text-right text-slate-900 dark:text-white text-sm font-medium">188</td>
+<td class="px-4 py-4 text-right text-primary text-sm font-bold">R$ 945,50</td>
+<td class="px-4 py-4 text-center">
+<span class="flex items-center justify-center gap-1.5 text-xs font-bold text-emerald-500">
+<span class="size-1.5 rounded-full bg-emerald-500"></span> Ativa
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-center gap-3">
+<button class="text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg">bar_chart</span></button>
+<button class="text-slate-400 hover:text-red-500 transition-colors"><span class="material-symbols-outlined text-lg">archive</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors bg-slate-50/50 dark:bg-slate-800/20">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-slate-900 dark:text-white font-bold text-sm opacity-60">Campanha Verão Encerrada</span>
+<span class="text-slate-400 text-xs">Arquivada em 30 Set, 2024</span>
+</div>
+</td>
+<td class="px-4 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Google Ads</span>
+</td>
+<td class="px-4 py-4 text-slate-600 dark:text-slate-400 text-sm italic">search</td>
+<td class="px-4 py-4 font-mono text-xs text-slate-500 dark:text-slate-400">summer_off</td>
+<td class="px-4 py-4 text-right text-slate-400 text-sm font-medium">2,100</td>
+<td class="px-4 py-4 text-right text-slate-400 text-sm font-medium">45</td>
+<td class="px-4 py-4 text-right text-slate-400 text-sm font-bold">R$ 212,00</td>
+<td class="px-4 py-4 text-center">
+<span class="flex items-center justify-center gap-1.5 text-xs font-bold text-slate-500">
+<span class="size-1.5 rounded-full bg-slate-400"></span> Arquivada
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-center gap-3">
+<button class="text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg">visibility</span></button>
+<button class="text-primary hover:text-primary/80 transition-colors" title="Reativar">
+<span class="material-symbols-outlined text-lg">unarchive</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<span class="text-sm text-slate-500 dark:text-slate-400">Mostrando <span class="font-bold text-slate-900 dark:text-white">1-3</span> de <span class="font-bold text-slate-900 dark:text-white">27</span> campanhas</span>
+<div class="flex gap-2">
+<button class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-primary text-white font-bold text-xs w-8 h-8 flex items-center justify-center">1</button>
+<button class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-xs w-8 h-8 flex items-center justify-center">2</button>
+<button class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-xs w-8 h-8 flex items-center justify-center">3</button>
+<button class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Create Campaign Form Section (Visual Mockup of the "Slide Over" or "Modal" area) -->
+<div class="pt-8 border-t border-slate-200 dark:border-slate-800">
+<div class="flex flex-col lg:flex-row gap-8">
+<div class="lg:w-1/3">
+<h2 class="text-xl font-bold text-slate-900 dark:text-white">Criar Nova Campanha</h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-2">Configure os detalhes da sua nova campanha de tráfego. Certifique-se de que os IDs de tracking estejam corretos para garantir a atribuição das vendas.</p>
+<div class="mt-6 p-4 bg-primary/10 rounded-xl border border-primary/20">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-primary">info</span>
+<div class="text-sm">
+<p class="font-bold text-primary">Dica de Performance</p>
+<p class="text-slate-600 dark:text-slate-400 mt-1">Utilize fontes de tráfego segmentadas (Source) para analisar quais canais trazem o melhor ROI real na Amazon.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:w-2/3 bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl">
+<form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="md:col-span-2">
+<label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Nome da Campanha</label>
+<input class="w-full rounded-lg border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-primary focus:ring-primary" placeholder="Ex: Natal 2024 - Coleção Eletrônicos" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Source (Origem)</label>
+<select class="w-full rounded-lg border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-primary focus:ring-primary">
+<option>Facebook</option>
+<option>Instagram</option>
+<option>Google Ads</option>
+<option>TikTok</option>
+<option>E-mail Marketing</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Medium (Meio)</label>
+<input class="w-full rounded-lg border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-primary focus:ring-primary" placeholder="Ex: cpc, story, banner" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Tracking ID (Amazon)</label>
+<input class="w-full rounded-lg border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-primary focus:ring-primary" placeholder="Ex: usergostei-20" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Marketplace</label>
+<select class="w-full rounded-lg border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-primary focus:ring-primary">
+<option>Amazon Brasil (BR)</option>
+<option>Amazon USA (US)</option>
+<option>Amazon Spain (ES)</option>
+</select>
+</div>
+<div class="md:col-span-2 flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+<button class="px-6 py-2.5 rounded-lg text-sm font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" type="button">Cancelar</button>
+<button class="bg-primary hover:bg-primary/90 text-white px-8 py-2.5 rounded-lg text-sm font-bold transition-all shadow-lg shadow-primary/20" type="submit">Salvar Campanha</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-auto py-8 border-t border-slate-200 dark:border-slate-800 px-10">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-2 opacity-60">
+<span class="material-symbols-outlined text-lg">copyright</span>
+<span class="text-sm font-medium text-slate-500 dark:text-slate-400">2024 UseiGostei. Todos os direitos reservados.</span>
+</div>
+<div class="flex gap-6">
+<a class="text-sm text-slate-500 hover:text-primary transition-colors" href="#">Termos de Uso</a>
+<a class="text-sm text-slate-500 hover:text-primary transition-colors" href="#">Suporte</a>
+<a class="text-sm text-slate-500 hover:text-primary transition-colors" href="#">API Docs</a>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

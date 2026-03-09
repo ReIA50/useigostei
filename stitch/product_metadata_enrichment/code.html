@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Enriquecimento de Produtos | Admin de Afiliados</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.symbols.outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                        "neutral-dark": "#1a2632",
+                        "border-dark": "#2d3d4d"
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<header class="flex items-center justify-between border-b border-border-dark bg-background-light dark:bg-background-dark px-8 py-4 sticky top-0 z-40">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary">
+<div class="size-8 bg-primary/10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">deployed_code</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight">Admin de Afiliados</h2>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Dashboard</a>
+<a class="text-primary text-sm font-semibold border-b-2 border-primary pb-1" href="#">Produtos Detectados</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Inventário</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Relatórios</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="bg-slate-100 dark:bg-neutral-dark border-none rounded-lg pl-10 pr-4 py-2 text-sm w-64 focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="Buscar ASIN ou Origem..." type="text"/>
+</div>
+<button class="p-2 rounded-lg bg-slate-100 dark:bg-neutral-dark hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center overflow-hidden">
+<img alt="User avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE3PA66QgiuQ6MY4PmCHKxXyATrsVmnQmBjux2keDJyhMK-59SlDvbfE26IQqoOmS7cTILZw7YVOpcCZA-Tt_Telc63Ec98lIhH5WmZU0MKKCAlk91DbmSlhyFArxLr9ezYPqXTgqRE77L2h1UH92VDhWQzXw0-7qZVKCCbk_rdN83__msuGC6N2abyNd9iDvxs7N7ti1NPNIpJ2heJmyJxfOho4fwBBe7KSv9ZJG1J6hmcfV8MOdkNKJwOhpAnB5VTq6AbQp_-Y4N"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<main class="flex-1 flex flex-col p-8 overflow-y-auto">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+<div>
+<h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">Produtos Detectados</h1>
+<p class="text-slate-500 dark:text-slate-400 mt-1">Gerencie e enriqueça ASINs detectados automaticamente através do tráfego.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-neutral-dark rounded-lg text-sm font-bold border border-slate-200 dark:border-border-dark hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-sm">download</span>
+                    Exportar CSV
+                </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-bold shadow-lg shadow-primary/20 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm">sync</span>
+                    Re-escanear Tráfego
+                </button>
+</div>
+</div>
+<div class="flex flex-wrap gap-3 mb-6">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-primary/10 border border-primary/30 rounded-lg text-primary text-xs font-bold uppercase tracking-wider">
+                Status: Pendente <span class="material-symbols-outlined text-sm">close</span>
+</div>
+<button class="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-neutral-dark border border-slate-200 dark:border-border-dark rounded-lg text-slate-600 dark:text-slate-400 text-xs font-bold uppercase tracking-wider hover:border-primary transition-colors">
+                Cliques &gt; 100 <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-neutral-dark border border-slate-200 dark:border-border-dark rounded-lg text-slate-600 dark:text-slate-400 text-xs font-bold uppercase tracking-wider hover:border-primary transition-colors">
+                Últimas 24 Horas <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<button class="ml-auto text-primary text-xs font-bold uppercase hover:underline">Limpar Filtros</button>
+</div>
+<div class="bg-white dark:bg-neutral-dark rounded-xl border border-slate-200 dark:border-border-dark overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-900/50 border-b border-slate-200 dark:border-border-dark">
+<th class="px-6 py-4 text-xs font-bold uppercase text-slate-400 tracking-wider">Produto</th>
+<th class="px-6 py-4 text-xs font-bold uppercase text-slate-400 tracking-wider">ASIN</th>
+<th class="px-6 py-4 text-xs font-bold uppercase text-slate-400 tracking-wider">Detectado em</th>
+<th class="px-6 py-4 text-xs font-bold uppercase text-slate-400 tracking-wider">Página de Origem</th>
+<th class="px-6 py-4 text-xs font-bold uppercase text-slate-400 tracking-wider">Cliques</th>
+<th class="px-6 py-4 text-xs font-bold uppercase text-slate-400 tracking-wider">Status de Metadados</th>
+<th class="px-6 py-4 text-xs font-bold uppercase text-slate-400 tracking-wider text-right">Ações</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-border-dark">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors group">
+<td class="px-6 py-4">
+<div class="w-12 h-12 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center border border-slate-200 dark:border-border-dark overflow-hidden">
+<img class="w-full h-full object-contain p-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzREi4DbVnixKnvruGfd9V4AcA9AjDUyIymK6jquNFFLGkcR5uSIx5YpRsOAfBplAn_BfDQn4EtXGhn-Z2wYern7HoMisfSmpkzWffl9KKLpjgUHQLZ34ozTWIzbiaKNTxcJKRspkC2du2M-PPXY7vPT6a4j8wGxK9wkz21a6oMjHCvW6gEzIxJc_NL2G4JOqmN0Ml9fi052fkbFtDdj-WjgQO3DiD3oD0rNkY4tR71RINeupAqteIQX42vVWwWYYUVHMP8n9c3y0M"/>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-sm text-slate-900 dark:text-slate-100">B07ZPKN6QH</td>
+<td class="px-6 py-4 text-sm text-slate-500 dark:text-slate-400">27 Out, 2023 <span class="block text-xs opacity-60">10:15 AM</span></td>
+<td class="px-6 py-4">
+<a class="text-sm text-primary hover:underline flex items-center gap-1" href="#">
+                                /melhores-gadgets-2023
+                                <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 rounded-full text-xs font-bold text-slate-700 dark:text-slate-300">1.240</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-amber-500/10 text-amber-500 border border-amber-500/20 rounded-full text-[10px] font-bold uppercase tracking-wider">Pendente</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="px-4 py-1.5 bg-primary/10 text-primary hover:bg-primary hover:text-white rounded-lg text-xs font-bold transition-all whitespace-nowrap">Enriquecer Produto</button>
+<button class="p-1.5 text-slate-400 hover:text-red-500 transition-colors" title="Ignorar">
+<span class="material-symbols-outlined text-lg">block</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors group">
+<td class="px-6 py-4">
+<div class="w-12 h-12 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center border border-slate-200 dark:border-border-dark overflow-hidden">
+<img class="w-full h-full object-contain p-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwHMo3e1m2P7SlIgrQnlQGfP3kJcYyU8N5n1NqMCORsE7nCQIHcr6_1Z4DtZaPN7acw18TudzbqXeijmdZbXQ6XamF9Xfy9WLhson7omZXHgW04gZkPk3QrLXyKATfDJhip67v5PtMHhfmKhACFUgamka1a_wG3GHs3YCGptAREEWT3BLV1VBDcNMzB3-X113QfNV5Z-rH0t_tNrpArTD7_cxDQcJdDSE7jjB07K1udsAcgzdXnMI9PHmUWNlI4Y3Eo1sKgUYxTvRJ"/>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-sm text-slate-900 dark:text-slate-100">B08N5WRWND</td>
+<td class="px-6 py-4 text-sm text-slate-500 dark:text-slate-400">27 Out, 2023 <span class="block text-xs opacity-60">09:30 AM</span></td>
+<td class="px-6 py-4">
+<a class="text-sm text-primary hover:underline flex items-center gap-1" href="#">
+                                /escolhas-escritorio
+                                <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 rounded-full text-xs font-bold text-slate-700 dark:text-slate-300">850</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-amber-500/10 text-amber-500 border border-amber-500/20 rounded-full text-[10px] font-bold uppercase tracking-wider">Pendente</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="px-4 py-1.5 bg-primary text-white rounded-lg text-xs font-bold shadow-lg shadow-primary/20 whitespace-nowrap">Enriquecer Produto</button>
+<button class="p-1.5 text-slate-400 hover:text-red-500 transition-colors" title="Ignorar">
+<span class="material-symbols-outlined text-lg">block</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="px-6 py-4 bg-slate-50 dark:bg-slate-900/50 border-t border-slate-200 dark:border-border-dark flex justify-between items-center">
+<p class="text-xs text-slate-500 dark:text-slate-400">Mostrando 2 de 124 produtos pendentes</p>
+<div class="flex gap-2">
+<button class="p-1 bg-white dark:bg-neutral-dark border border-slate-200 dark:border-border-dark rounded disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="p-1 bg-white dark:bg-neutral-dark border border-slate-200 dark:border-border-dark rounded">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<aside class="w-[400px] border-l border-border-dark bg-white dark:bg-neutral-dark shadow-2xl flex flex-col z-50">
+<div class="p-6 border-b border-border-dark flex items-center justify-between bg-slate-50 dark:bg-slate-900/50">
+<div>
+<h2 class="text-lg font-bold text-slate-900 dark:text-slate-100">Enriquecimento Rápido</h2>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider font-semibold">ASIN: B08N5WRWND</p>
+</div>
+<button class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-100 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex-1 p-6 space-y-6 overflow-y-auto">
+<div class="flex gap-4 p-4 bg-primary/5 border border-primary/20 rounded-xl">
+<div class="w-16 h-16 bg-white dark:bg-slate-800 rounded-lg border border-border-dark p-2 shrink-0">
+<img class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGJOYRzJC7hrp5BXS_t_lsFJ5UBCLvvHwhY5mIOxLmgNu8RNSVHi-q1Or2ohpDfNAOfxFOFg6cF3of4AoyW7ow30XLzEBN7gX_jJVhy5NSeZl7X1R8evOyr4kkvC3G1f8qSPHvm6Rpa3-6NzK81UMZqQrIPdfyL8iB8j0oKvdMPXdtPHVtm579AEBZT99kvjiJopbF4PFbxdMgj7F1C880lmNck9S1G_p82zmOUOG6u0LwRemBsb_Vl-r5iocydOzGOh9kkl3dpB4s"/>
+</div>
+<div>
+<p class="text-xs font-bold text-primary uppercase tracking-wide">Detectado Automaticamente</p>
+<p class="text-sm font-medium text-slate-700 dark:text-slate-300 mt-1">Smartwatch Series 6 (GPS, 44mm) - Space Gray...</p>
+</div>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2">Título</label>
+<input class="w-full bg-slate-50 dark:bg-background-dark border border-slate-200 dark:border-border-dark rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary outline-none text-slate-900 dark:text-slate-100 transition-all" placeholder="Insira o título limpo do produto" type="text" value="Smartwatch Series 6 GPS, 44mm Caixa de Alumínio"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2">Categoria</label>
+<select class="w-full bg-slate-50 dark:bg-background-dark border border-slate-200 dark:border-border-dark rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary outline-none text-slate-900 dark:text-slate-100 appearance-none">
+<option>Tecnologia Wearable</option>
+<option>Eletrônicos</option>
+<option>Saúde e Fitness</option>
+<option>Acessórios</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2">Link de Review</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">link</span>
+<input class="w-full bg-slate-50 dark:bg-background-dark border border-slate-200 dark:border-border-dark rounded-lg pl-10 pr-4 py-2.5 text-sm focus:ring-2 focus:ring-primary outline-none text-slate-900 dark:text-slate-100 transition-all" placeholder="Cole a URL da análise ou selecione da lista" type="text"/>
+</div>
+</div>
+<div class="pt-4 space-y-3 border-t border-slate-100 dark:border-border-dark">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary bg-slate-50 dark:bg-slate-800" type="checkbox"/>
+<span class="text-sm text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-100 transition-colors">Prioridade alta</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary bg-slate-50 dark:bg-slate-800" type="checkbox"/>
+<span class="text-sm text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-100 transition-colors">Notificar gestor de inventário</span>
+</label>
+</div>
+</div>
+</div>
+<div class="p-6 border-t border-border-dark bg-slate-50 dark:bg-slate-900/50 flex flex-col gap-3">
+<button class="w-full py-3 bg-primary text-white rounded-lg font-bold shadow-lg shadow-primary/20 hover:opacity-90 transition-opacity">
+                Salvar Enriquecimento
+            </button>
+<div class="flex gap-3">
+<button class="flex-1 py-2 bg-slate-200 dark:bg-neutral-dark text-slate-700 dark:text-slate-300 rounded-lg text-sm font-bold hover:bg-slate-300 dark:hover:bg-slate-800 transition-colors">
+                    Ignorar
+                </button>
+<button class="flex-1 py-2 bg-transparent border border-slate-200 dark:border-border-dark text-slate-500 dark:text-slate-400 rounded-lg text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    Rascunho
+                </button>
+</div>
+<p class="text-[10px] text-center text-slate-400 mt-2">Atalho: ⌘ + Enter para Salvar</p>
+</div>
+</aside>
+</div>
+
+</body></html>

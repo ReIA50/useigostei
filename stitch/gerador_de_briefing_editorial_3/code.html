@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rastreamento de Cliques em Tempo Real - AffiliAdmin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#0f172a",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined { font-size: 20px; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .table-row-hover:hover {
+            background-color: rgba(13, 127, 242, 0.03);
+        }
+        .dark .table-row-hover:hover {
+            background-color: rgba(13, 127, 242, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+<div class="flex h-screen overflow-hidden">
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 flex flex-col bg-white dark:bg-background-dark shrink-0">
+<div class="p-6">
+<div class="flex items-center gap-2 mb-8">
+<div class="bg-primary p-1.5 rounded-lg text-white">
+<span class="material-symbols-outlined">rocket_launch</span>
+</div>
+<div>
+<h1 class="text-lg font-extrabold tracking-tight">AffiliAdmin</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400">Gestão de Cliques</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">ads_click</span>
+<span class="text-sm font-medium">Cliques Real-time</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="text-sm font-medium">Briefings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Parceiros</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Configurações</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-4 border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3 px-2 py-2">
+<div class="size-8 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden ring-2 ring-primary/20">
+<img alt="Admin" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcnNtEyc-EssuKjdS2YUZ_1EFcyeWl3UGjY2Q2YhAQ1Lk4ePDmBd1lrdfKqvWkIhJfkfTc5VyshvcGoE_BdRj9ZkH8mPSPTgTPjzGJXR9bDI0fF1kgtr85IqlIrDXFMNGfZXPomx3zXc_nhRwT9IgeKy8uv5nrWtqyeEueG4ivNLxxAto5Mae1zJWCNFFNjWszB81W0X4IyY4o_GieWKwlEov6HpY0N71yOttH64HX543P60YhwrnnAx-Li2DR2JA0zNv-bE_TiHO5"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-bold truncate">Admin Master</p>
+<p class="text-[10px] text-slate-500">Online</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-sm">logout</span>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col overflow-hidden">
+<header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark px-6 flex items-center justify-between shrink-0 z-10">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<h2 class="text-lg font-bold">Rastreamento de Cliques em Tempo Real</h2>
+<div class="flex items-center gap-2 ml-4">
+<span class="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="text-[10px] font-bold text-emerald-500 uppercase tracking-widest">Live</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 text-sm font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors border border-slate-200 dark:border-slate-700">
+<span class="material-symbols-outlined text-lg">download</span>
+                    Exportar CSV
+                </button>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-800 mx-2"></div>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<div class="bg-white dark:bg-background-dark border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex flex-wrap items-center gap-4 shrink-0">
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider ml-1">Período</label>
+<div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5">
+<span class="material-symbols-outlined text-slate-400 text-sm">calendar_today</span>
+<select class="bg-transparent border-none text-xs font-semibold focus:ring-0 p-0 pr-8">
+<option>Hoje (Tempo Real)</option>
+<option>Últimas 24 horas</option>
+<option>Últimos 7 dias</option>
+<option>Personalizado</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider ml-1">Parceiro</label>
+<div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 min-w-[180px]">
+<span class="material-symbols-outlined text-slate-400 text-sm">handshake</span>
+<select class="bg-transparent border-none text-xs font-semibold focus:ring-0 p-0 pr-8 w-full">
+<option>Todos os Parceiros</option>
+<option>Blog de Tech</option>
+<option>Canal de Ofertas</option>
+<option>Influencer X</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider ml-1">Dispositivo</label>
+<div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 min-w-[150px]">
+<span class="material-symbols-outlined text-slate-400 text-sm">devices</span>
+<select class="bg-transparent border-none text-xs font-semibold focus:ring-0 p-0 pr-8 w-full">
+<option>Todos os Dispositivos</option>
+<option>Mobile</option>
+<option>Desktop</option>
+<option>Tablet</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 ml-auto">
+<label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider ml-1">Busca Rápida</label>
+<div class="relative">
+<input class="pl-9 pr-4 py-1.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-xs focus:ring-primary w-64 transition-all" placeholder="Buscar por ASIN ou Link..." type="text"/>
+<span class="material-symbols-outlined text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 text-sm">search</span>
+</div>
+</div>
+<button class="mt-5 p-2 bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+<div class="flex-1 overflow-auto no-scrollbar bg-slate-50 dark:bg-slate-950/20">
+<table class="w-full border-collapse text-left min-w-[1000px]">
+<thead class="sticky top-0 bg-white dark:bg-background-dark border-b border-slate-200 dark:border-slate-800 z-10">
+<tr>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Data / Hora</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Parceiro (Canal)</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Produto / ASIN</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Origem</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Campanha</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Disp.</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">País</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider text-right">Ações</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800/50 bg-white dark:bg-background-dark/30">
+<tr class="table-row-hover transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-900 dark:text-slate-100">12 Mai, 2024</span>
+<span class="text-[10px] text-slate-500 font-mono">14:23:45.021</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="size-6 rounded-full bg-blue-500/10 text-blue-500 flex items-center justify-center text-[10px] font-bold">BT</span>
+<span class="text-xs font-medium text-primary hover:underline cursor-pointer">Blog de Tecnologia Brasil</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-700 dark:text-slate-300">Teclado Mecânico RGB</span>
+<span class="text-[10px] font-mono text-slate-400">ASIN: B08CFSSZMC</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-slate-500 truncate max-w-[150px] inline-block">/melhores-teclados-2024/</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700 uppercase tracking-tighter">Black_Friday_Preview</span>
+</td>
+<td class="px-6 py-4">
+<span class="material-symbols-outlined text-slate-400" title="Desktop">desktop_windows</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-lg">🇧🇷</span>
+<span class="text-xs text-slate-500">Brasil</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors text-slate-400">
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</td>
+</tr>
+<tr class="table-row-hover transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-900 dark:text-slate-100">12 Mai, 2024</span>
+<span class="text-[10px] text-slate-500 font-mono">14:23:12.882</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="size-6 rounded-full bg-purple-500/10 text-purple-500 flex items-center justify-center text-[10px] font-bold">CO</span>
+<span class="text-xs font-medium text-primary hover:underline cursor-pointer">Canal de Ofertas Telegram</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-700 dark:text-slate-300">Mouse Gamer Pro X</span>
+<span class="text-[10px] font-mono text-slate-400">ASIN: B07W6J9PZ3</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-slate-500 truncate max-w-[150px] inline-block">Direct Link (App)</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 rounded bg-orange-500/10 text-[10px] font-bold text-orange-600 border border-orange-500/20 uppercase tracking-tighter">Oferta_Relampago</span>
+</td>
+<td class="px-6 py-4">
+<span class="material-symbols-outlined text-slate-400" title="Mobile">smartphone</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-lg">🇧🇷</span>
+<span class="text-xs text-slate-500">Brasil</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors text-slate-400">
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</td>
+</tr>
+<tr class="bg-primary/5 dark:bg-primary/10 table-row-hover transition-colors border-l-2 border-primary">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-900 dark:text-slate-100">12 Mai, 2024</span>
+<span class="text-[10px] text-primary font-bold font-mono">Agora</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="size-6 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-[10px] font-bold">IX</span>
+<span class="text-xs font-medium text-primary hover:underline cursor-pointer">Influenciador Digital X</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-700 dark:text-slate-300">Headset Wireless 7.1</span>
+<span class="text-[10px] font-mono text-slate-400">ASIN: B09X5K6L99</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-slate-500 truncate max-w-[150px] inline-block">instagram.com/p/C9w2x...</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700 uppercase tracking-tighter">Insta_Bio_Summer</span>
+</td>
+<td class="px-6 py-4">
+<span class="material-symbols-outlined text-slate-400" title="Mobile">smartphone</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-lg">🇵🇹</span>
+<span class="text-xs text-slate-500">Portugal</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors text-primary">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="table-row-hover transition-colors">
+<td class="px-6 py-4"><div class="flex flex-col"><span class="text-xs font-bold">12 Mai, 2024</span><span class="text-[10px] text-slate-500 font-mono">14:22:05.112</span></div></td>
+<td class="px-6 py-4"><div class="flex items-center gap-2"><span class="size-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-[10px] font-bold">YT</span><span class="text-xs font-medium text-primary">Canal Tech Review</span></div></td>
+<td class="px-6 py-4"><div class="flex flex-col"><span class="text-xs font-bold">Monitor 4K HDR</span><span class="text-[10px] font-mono text-slate-400">ASIN: B0CH9F1W9K</span></div></td>
+<td class="px-6 py-4"><span class="text-xs text-slate-500">youtube.com/v=xW92...</span></td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-600 uppercase tracking-tighter">SEO_Evergreen</span></td>
+<td class="px-6 py-4"><span class="material-symbols-outlined text-slate-400">laptop</span></td>
+<td class="px-6 py-4"><div class="flex items-center gap-2"><span class="text-lg">🇧🇷</span><span class="text-xs text-slate-500">Brasil</span></div></td>
+<td class="px-6 py-4 text-right"><button class="p-1.5 text-slate-400"><span class="material-symbols-outlined text-sm">open_in_new</span></button></td>
+</tr>
+<tr class="table-row-hover transition-colors">
+<td class="px-6 py-4"><div class="flex flex-col"><span class="text-xs font-bold">12 Mai, 2024</span><span class="text-[10px] text-slate-500 font-mono">14:21:44.920</span></div></td>
+<td class="px-6 py-4"><div class="flex items-center gap-2"><span class="size-6 rounded-full bg-blue-500/10 text-blue-500 flex items-center justify-center text-[10px] font-bold">BT</span><span class="text-xs font-medium text-primary">Blog de Tecnologia Brasil</span></div></td>
+<td class="px-6 py-4"><div class="flex flex-col"><span class="text-xs font-bold">Cadeira Gamer Ergonômica</span><span class="text-[10px] font-mono text-slate-400">ASIN: B08Z5S88F1</span></div></td>
+<td class="px-6 py-4"><span class="text-xs text-slate-500">/guia-home-office/</span></td>
+<td class="px-6 py-4"><span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-600 uppercase tracking-tighter">Home_Office_2024</span></td>
+<td class="px-6 py-4"><span class="material-symbols-outlined text-slate-400">desktop_windows</span></td>
+<td class="px-6 py-4"><div class="flex items-center gap-2"><span class="text-lg">🇧🇷</span><span class="text-xs text-slate-500">Brasil</span></div></td>
+<td class="px-6 py-4 text-right"><button class="p-1.5 text-slate-400"><span class="material-symbols-outlined text-sm">open_in_new</span></button></td>
+</tr>
+</tbody>
+</table>
+</div>
+<footer class="h-14 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark px-6 flex items-center justify-between shrink-0">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-xs font-medium text-slate-500">
+<span class="flex items-center gap-1.5"><span class="size-2 rounded-full bg-primary"></span> 245 cliques na última hora</span>
+<span class="flex items-center gap-1.5"><span class="size-2 rounded-full bg-emerald-500"></span> 18 conversões estimadas</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<p class="text-[11px] text-slate-500">Exibindo <strong>1-50</strong> de <strong>4,829</strong> registros</p>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="px-2 py-1 text-xs font-bold bg-primary text-white rounded">1</button>
+<button class="px-2 py-1 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 rounded">2</button>
+<button class="px-2 py-1 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 rounded">3</button>
+<button class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</footer>
+</main>
+</div>
+
+</body></html>

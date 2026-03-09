@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Importação de Relatórios Amazon</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-slate-200 dark:border-slate-800 px-10 py-3 bg-white dark:bg-background-dark sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<span class="material-symbols-outlined text-3xl">database</span>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight">Centro de Importação</h2>
+</div>
+<nav class="flex items-center gap-9">
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Dashboard</a>
+<a class="text-primary text-sm font-bold leading-normal" href="#">Relatórios</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">IDs de Rastreamento</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Configurações</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<label class="flex flex-col min-w-40 h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full overflow-hidden border border-slate-200 dark:border-slate-800">
+<div class="text-slate-500 bg-slate-100 dark:bg-slate-800 flex items-center justify-center pl-4 pr-2">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden text-slate-900 dark:text-slate-100 focus:outline-0 focus:ring-0 border-none bg-slate-100 dark:bg-slate-800 placeholder:text-slate-500 text-sm font-normal" placeholder="Buscar relatórios..." value=""/>
+</div>
+</label>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuANVB1WbUOBsAoSNselyTTcLdq59X50F3V9eGdGgYGCxBl_DSCdUoPSPNmK6R5yZ1L6uFYxSnrjQWI8pvb3hiRPt3U_TwJG_0nnRzIq1_nhODlOd4f_weCs9RIOkjosUF2KLh1fjLlBShxXuZY6VMgxvkRfdpDewWZ1HJbO1uboPDxMcYFVk8FJsPET-pl9okH6fIfDqzT37XdKMBlN7fvtzWIclc-4d2CW0_iIset8p9NNze6ikux-2Qc062V7f4Gzbs2ajNmc2oP0");'></div>
+</div>
+</header>
+<main class="flex-1 px-10 py-8 max-w-[1200px] mx-auto w-full flex flex-col gap-8">
+<section class="flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<div>
+<h1 class="text-3xl font-black tracking-tight">Importação de Relatórios Amazon</h1>
+<p class="text-slate-500 dark:text-slate-400 mt-1">Carregue e processe relatórios de afiliados para sincronizar dados de desempenho.</p>
+</div>
+<button class="flex items-center justify-center gap-2 rounded-lg h-10 px-6 bg-primary text-white text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+<span class="material-symbols-outlined text-lg">download</span>
+<span>Modelo CSV</span>
+</button>
+</div>
+</section>
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 flex flex-col gap-6">
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-8 flex flex-col items-center justify-center gap-6 border-dashed border-2 hover:border-primary/50 transition-colors cursor-pointer group">
+<div class="size-16 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl">upload_file</span>
+</div>
+<div class="text-center">
+<p class="text-xl font-bold">Arraste e Solte o CSV da Amazon</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">ou clique para selecionar arquivos no seu computador (MÁX 50MB)</p>
+</div>
+<div class="flex gap-4">
+<span class="flex items-center gap-1 text-xs text-slate-500 bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-full"><span class="material-symbols-outlined text-sm">check_circle</span> Relatório de Pedidos</span>
+<span class="flex items-center gap-1 text-xs text-slate-500 bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-full"><span class="material-symbols-outlined text-sm">check_circle</span> Relatório de Ganhos</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 flex flex-col gap-4 shadow-sm">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">description</span>
+<div>
+<p class="font-semibold text-sm">amazon_desempenho_ago_2023.csv</p>
+<p class="text-xs text-slate-500">2.4MB de 3.8MB • 12 segundos restantes</p>
+</div>
+</div>
+<span class="text-sm font-bold text-primary">65%</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full w-[65%] shadow-[0_0_8px_rgba(13,127,242,0.4)]"></div>
+</div>
+</div>
+</div>
+<div class="bg-slate-900 text-white rounded-xl border border-slate-800 p-6 flex flex-col gap-4 shadow-xl overflow-hidden relative">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-7xl">terminal</span>
+</div>
+<div class="flex items-center justify-between border-b border-slate-800 pb-3">
+<h3 class="font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">list_alt</span>
+                        Logs de Processamento
+                    </h3>
+<span class="text-[10px] bg-primary/20 text-primary px-2 py-0.5 rounded uppercase font-bold tracking-widest">Ativo</span>
+</div>
+<div class="font-mono text-xs space-y-2.5 overflow-y-auto max-h-[220px] scrollbar-hide">
+<p class="text-slate-400"><span class="text-primary">[14:22:01]</span> Iniciando validação do arquivo...</p>
+<p class="text-slate-400"><span class="text-primary">[14:22:03]</span> Verificação de esquema: OK (24 colunas encontradas)</p>
+<p class="text-slate-400"><span class="text-primary">[14:22:05]</span> Processando linhas 1..500</p>
+<p class="text-amber-400"><span class="text-primary">[14:22:08]</span> AVISO: Linha 432 possui ASIN inválido 'B0X-TEMP'</p>
+<p class="text-slate-400"><span class="text-primary">[14:22:10]</span> Processando linhas 501..1000</p>
+<p class="text-red-400"><span class="text-primary">[14:22:12]</span> ERRO: ID de Rastreamento 'techhub-21' não encontrado</p>
+<p class="text-slate-400"><span class="text-primary">[14:22:15]</span> Indexando registros importados...</p>
+</div>
+<button class="mt-auto w-full py-2 bg-slate-800 hover:bg-slate-700 rounded text-xs font-semibold transition-colors">Baixar Log Completo</button>
+</div>
+</section>
+<section class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+<div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-900/50">
+<h3 class="font-bold text-lg">Histórico de Relatórios</h3>
+<div class="flex gap-2">
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">refresh</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">
+<th class="px-6 py-3">Data de Upload</th>
+<th class="px-6 py-3">Nome do Arquivo</th>
+<th class="px-6 py-3">Período</th>
+<th class="px-6 py-3">Status</th>
+<th class="px-6 py-3">Pedidos Importados</th>
+<th class="px-6 py-3 text-right">Ações</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">24 Out, 2023 09:12 AM</td>
+<td class="px-6 py-4 font-medium">amazon-pedidos-out.csv</td>
+<td class="px-6 py-4">01 Out - 23 Out, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 bg-emerald-100 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2.5 py-1 rounded-full text-xs font-bold">
+<span class="material-symbols-outlined text-sm">check_circle</span> Sucesso
+                                </span>
+</td>
+<td class="px-6 py-4">1.240</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">22 Out, 2023 02:45 PM</td>
+<td class="px-6 py-4 font-medium">ganhos-trimestrais-t3.xlsx</td>
+<td class="px-6 py-4">01 Jul - 30 Set, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 bg-amber-100 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 px-2.5 py-1 rounded-full text-xs font-bold">
+<span class="material-symbols-outlined text-sm">warning</span> Aviso
+                                </span>
+</td>
+<td class="px-6 py-4">4.512</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">20 Out, 2023 11:30 AM</td>
+<td class="px-6 py-4 font-medium">formato-relatorio-invalido.csv</td>
+<td class="px-6 py-4">--</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 bg-red-100 dark:bg-red-500/10 text-red-600 dark:text-red-400 px-2.5 py-1 rounded-full text-xs font-bold">
+<span class="material-symbols-outlined text-sm">error</span> Erro
+                                </span>
+</td>
+<td class="px-6 py-4">0</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">18 Out, 2023 04:20 PM</td>
+<td class="px-6 py-4 font-medium">amazon-intl-uk.csv</td>
+<td class="px-6 py-4">01 Out - 15 Out, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 bg-emerald-100 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2.5 py-1 rounded-full text-xs font-bold">
+<span class="material-symbols-outlined text-sm">check_circle</span> Sucesso
+                                </span>
+</td>
+<td class="px-6 py-4">843</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<p class="text-xs text-slate-500">Exibindo 1 a 4 de 28 relatórios</p>
+<div class="flex gap-1">
+<button class="px-3 py-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded text-xs font-semibold disabled:opacity-50" disabled="">Anterior</button>
+<button class="px-3 py-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800">Próximo</button>
+</div>
+</div>
+</section>
+</main>
+<div class="fixed bottom-6 right-6 flex flex-col gap-3 z-[60]">
+<div class="flex items-center gap-4 bg-white dark:bg-slate-900 border-l-4 border-emerald-500 p-4 rounded shadow-2xl animate-in slide-in-from-right duration-300">
+<div class="size-8 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-500 flex items-center justify-center">
+<span class="material-symbols-outlined">check</span>
+</div>
+<div>
+<p class="text-sm font-bold">Sincronização Concluída</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">1.240 pedidos atualizados com sucesso.</p>
+</div>
+<button class="text-slate-400 hover:text-slate-600 ml-4">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+<div class="flex items-center gap-4 bg-white dark:bg-slate-900 border-l-4 border-amber-500 p-4 rounded shadow-2xl">
+<div class="size-8 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-500 flex items-center justify-center">
+<span class="material-symbols-outlined">info</span>
+</div>
+<div>
+<p class="text-sm font-bold">Nota de Processamento</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">12 linhas duplicadas foram ignoradas.</p>
+</div>
+<button class="text-slate-400 hover:text-slate-600 ml-4">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+</div>
+</div>
+
+</body></html>

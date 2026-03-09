@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Minha Conta Administrador - UseiGostei</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1a2632",
+                        "border-dark": "#2d3d4d",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased font-display">
+<div class="flex min-h-screen">
+<!-- Sidebar Navigation -->
+<aside class="w-64 bg-slate-900 dark:bg-background-dark border-r border-slate-200 dark:border-border-dark flex flex-col fixed h-full z-20">
+<div class="p-6 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-xl">verified_user</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-white text-lg font-bold leading-tight">UseiGostei</h1>
+<p class="text-slate-400 text-xs">Painel Administrativo</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Usuários</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-sm font-medium">Vendas</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-primary/10 text-primary rounded-lg" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="text-sm font-medium">Minha Conta</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Configurações</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-800">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">support_agent</span>
+<span class="text-sm font-medium">Suporte</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-red-400 hover:text-red-300 transition-colors mt-1" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">Sair</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-64 pb-24">
+<header class="p-8 pb-4">
+<div class="max-w-5xl mx-auto">
+<h2 class="text-3xl font-extrabold tracking-tight dark:text-white">Minha Conta</h2>
+<p class="text-slate-500 dark:text-slate-400 mt-1">Gerencie suas informações pessoais e configurações de segurança.</p>
+</div>
+</header>
+<div class="max-w-5xl mx-auto px-8">
+<!-- Navigation Tabs -->
+<div class="flex border-b border-slate-200 dark:border-border-dark mb-8">
+<button class="px-6 py-4 text-sm font-bold border-b-2 border-primary text-primary">Perfil</button>
+<button class="px-6 py-4 text-sm font-bold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-colors">Segurança</button>
+<button class="px-6 py-4 text-sm font-bold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-colors">Preferências</button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Form Column -->
+<div class="lg:col-span-2 space-y-8">
+<!-- Profile Section -->
+<section class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark p-6 shadow-sm">
+<h3 class="text-lg font-bold mb-6">Informações do Perfil</h3>
+<div class="flex flex-col md:flex-row gap-6 items-start mb-8">
+<div class="relative group">
+<div class="w-32 h-32 rounded-full overflow-hidden border-4 border-slate-100 dark:border-slate-800 shadow-inner">
+<img alt="Avatar" class="w-full h-full object-cover" data-alt="Foto de perfil do administrador sorrindo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXcQj9gbAJ-9Xock3O7Uiu5PMiD40_S0BYsGhLO3wGExed_WOLhi_AnXgRM1eVlvbX7xbj5WUEedaDVHRArggE222T3uT4HVdhpPBMIsn6TFVBzTbOndW4OrE2YlMnLGJTKqmTNyVZ8pTUBTLpi-tqDVciUNVTc2NcGxZzfrfVlSz-6c1XGZbV8Ibo4FDrGW5ojJI2nNYzXWyl6JGMHTQJ3Z8xLI3Ugy-C0rSeXBnvG5M2CkkBZbgmiQupGnbm_BD4wNmj7kGs_ZjM"/>
+</div>
+<button class="absolute bottom-0 right-0 bg-primary text-white p-2 rounded-full shadow-lg hover:bg-primary/90 transition-transform hover:scale-105 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">photo_camera</span>
+</button>
+</div>
+<div class="flex-1 space-y-4 w-full">
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Nome Completo</label>
+<input class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-border-dark rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary outline-none transition-all" type="text" value="Rodrigo Santos"/>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">E-mail Corporativo</label>
+<div class="relative">
+<input class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-border-dark rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary outline-none transition-all pr-24" type="email" value="rodrigo@useigostei.com.br"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 bg-primary/20 text-primary text-[10px] font-bold px-2 py-1 rounded uppercase">Admin</span>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Biografia (Opcional)</label>
+<textarea class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-border-dark rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary outline-none transition-all resize-none" placeholder="Escreva um pouco sobre você..." rows="4">Administrador Sênior focado em experiência do cliente e otimização de fluxos internos.</textarea>
+</div>
+</div>
+</section>
+<!-- Security Section -->
+<section class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark p-6 shadow-sm">
+<h3 class="text-lg font-bold mb-6">Segurança e Acesso</h3>
+<div class="space-y-6">
+<div class="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-900 rounded-lg">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">lock_reset</span>
+</div>
+<div>
+<p class="font-bold text-sm">Senha de Acesso</p>
+<p class="text-xs text-slate-500">Última alteração há 3 meses</p>
+</div>
+</div>
+<button class="text-primary text-sm font-bold hover:underline">Alterar Senha</button>
+</div>
+<div class="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-900 rounded-lg border-l-4 border-green-500">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-green-500/10 flex items-center justify-center text-green-500">
+<span class="material-symbols-outlined">shield</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<p class="font-bold text-sm">Autenticação de Dois Fatores (2FA)</p>
+<span class="bg-green-500/20 text-green-500 text-[10px] px-1.5 py-0.5 rounded font-bold uppercase tracking-tighter">Ativado</span>
+</div>
+<p class="text-xs text-slate-500">Adicione uma camada extra de segurança.</p>
+</div>
+</div>
+<button class="bg-slate-200 dark:bg-slate-800 px-4 py-2 rounded-lg text-sm font-bold hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">Configurar</button>
+</div>
+</div>
+</section>
+<!-- Preferences Section -->
+<section class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark p-6 shadow-sm">
+<h3 class="text-lg font-bold mb-6">Preferências da Interface</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Tema Visual</label>
+<div class="grid grid-cols-3 gap-2">
+<button class="flex flex-col items-center gap-2 p-2 rounded-lg border border-primary bg-primary/5 text-primary">
+<span class="material-symbols-outlined">dark_mode</span>
+<span class="text-[10px] font-bold">Escuro</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-2 rounded-lg border border-slate-200 dark:border-border-dark hover:border-primary transition-colors">
+<span class="material-symbols-outlined">light_mode</span>
+<span class="text-[10px] font-bold">Claro</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-2 rounded-lg border border-slate-200 dark:border-border-dark hover:border-primary transition-colors">
+<span class="material-symbols-outlined">desktop_windows</span>
+<span class="text-[10px] font-bold">Sistema</span>
+</button>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Idioma</label>
+<select class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-border-dark rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-primary outline-none text-sm font-medium">
+<option value="pt-br">Português (Brasil)</option>
+<option value="en">English (US)</option>
+<option value="es">Español</option>
+</select>
+</div>
+</div>
+</section>
+</div>
+<!-- Sidebar Content Card -->
+<div class="space-y-6">
+<section class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark overflow-hidden shadow-sm">
+<div class="bg-primary/5 p-4 border-b border-slate-200 dark:border-border-dark">
+<h4 class="font-bold text-sm">Status da Conta</h4>
+</div>
+<div class="p-6 space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-sm text-slate-500">Nível de Acesso:</span>
+<span class="text-sm font-bold text-primary">Super Admin</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-sm text-slate-500">Criada em:</span>
+<span class="text-sm font-medium">12 Jan, 2023</span>
+</div>
+<div class="pt-2">
+<div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 100%"></div>
+</div>
+<p class="text-[10px] text-slate-500 mt-2 text-center">Conta verificada com sucesso</p>
+</div>
+</div>
+</section>
+<section class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark shadow-sm">
+<div class="p-4 border-b border-slate-200 dark:border-border-dark flex items-center justify-between">
+<h4 class="font-bold text-sm">Últimos Logins</h4>
+<span class="material-symbols-outlined text-slate-400 text-lg">history</span>
+</div>
+<div class="p-4 space-y-4">
+<div class="flex items-start gap-3 pb-3 border-b border-slate-100 dark:border-slate-800/50 last:border-0 last:pb-0">
+<div class="w-8 h-8 rounded bg-slate-100 dark:bg-slate-900 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">laptop</span>
+</div>
+<div>
+<p class="text-xs font-bold">Chrome no macOS</p>
+<p class="text-[10px] text-slate-500">192.168.1.45 • Agora</p>
+</div>
+</div>
+<div class="flex items-start gap-3 pb-3 border-b border-slate-100 dark:border-slate-800/50 last:border-0 last:pb-0">
+<div class="w-8 h-8 rounded bg-slate-100 dark:bg-slate-900 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">smartphone</span>
+</div>
+<div>
+<p class="text-xs font-bold">App no iPhone 13</p>
+<p class="text-[10px] text-slate-500">177.100.22.1 • Ontem, 21:15</p>
+</div>
+</div>
+<div class="flex items-start gap-3 pb-3 border-b border-slate-100 dark:border-slate-800/50 last:border-0 last:pb-0">
+<div class="w-8 h-8 rounded bg-slate-100 dark:bg-slate-900 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">desktop_windows</span>
+</div>
+<div>
+<p class="text-xs font-bold">Windows 11 (Desktop)</p>
+<p class="text-[10px] text-slate-500">45.230.1.200 • 15 Out, 10:45</p>
+</div>
+</div>
+</div>
+<div class="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-b-xl text-center">
+<button class="text-[10px] font-bold text-primary uppercase tracking-wider hover:underline">Ver Histórico Completo</button>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- Fixed Footer -->
+<footer class="fixed bottom-0 left-64 right-0 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-t border-slate-200 dark:border-border-dark p-4 z-10">
+<div class="max-w-5xl mx-auto flex items-center justify-between">
+<p class="text-xs text-slate-500 dark:text-slate-400">As alterações podem levar alguns minutos para refletir em todos os módulos.</p>
+<div class="flex gap-3">
+<button class="px-6 py-2 text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">Descartar</button>
+<button class="px-8 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:shadow-lg hover:shadow-primary/20 transition-all">Salvar Alterações</button>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

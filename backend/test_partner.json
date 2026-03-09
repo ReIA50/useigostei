@@ -1,0 +1,8 @@
+{
+    "name": "Verification Partner",
+    "slug": "verify-slug",
+    "website": "https://verify.com",
+    "contact_email": "verify@example.com",
+    "tracking_id": "verify-20",
+    "commission_percent": 15
+}

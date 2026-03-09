@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestão de Produtos Detectados - UseiGostei</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden">
+<div class="flex flex-col min-h-screen">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-8 py-4 bg-background-light dark:bg-background-dark sticky top-0 z-40">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white">database</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight">UseiGostei <span class="text-primary">Admin</span></h2>
+</div>
+<div class="hidden lg:flex items-center gap-6">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-bold text-primary border-b-2 border-primary pb-0.5" href="#">Produtos</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Reviews</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Configurações</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary w-64 transition-all" placeholder="Buscar ASIN ou URL..." type="text"/>
+</div>
+<button class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-500">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-10 w-10 rounded-full bg-slate-300 dark:bg-slate-700 overflow-hidden border-2 border-primary" data-alt="Avatar do usuário administrador">
+<img alt="Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7gRVaUdAJ1ShxyNACHLbq7_qnx0BLwgy-wmcBwYYBXwY9WreQxZVnKAd_n197AKCj2NgmZK-0ZnoX6TlJHGzNyrvUaEiqYTJGj1eWkreyJef9cHegPOZATvF4Iisdtah-uxl9zuZ1_91DVgFX6aludsn1NnvGUuFMhzO9hZXaup7I8744FiIdIuY9uz7T-JFMcb8RudJgjoRghwlbb0ucWAu2h-Fo6ywS9_ikHtUzevfvz34btff-g9PxUKVgZBNumE7hvb2pCjfT"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 relative">
+<!-- Main Content Area -->
+<main class="flex-1 p-8 pr-[420px]">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h1 class="text-3xl font-extrabold tracking-tight mb-2">Produtos Detectados</h1>
+<p class="text-slate-500 dark:text-slate-400">Gerencie e enriqueça metadados de produtos identificados automaticamente via tráfego.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-slate-200 dark:bg-slate-800 rounded-lg text-sm font-bold hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-[20px]">download</span> Exportar CSV
+                        </button>
+</div>
+</div>
+<!-- Table Container -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Imagem</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">ASIN</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Título</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Detecção</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Origem</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 text-center">Cliques</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Status</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 text-right">Ações</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors group">
+<td class="px-6 py-4">
+<div class="h-12 w-12 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center overflow-hidden" data-alt="Miniatura de produto pendente">
+<span class="material-symbols-outlined text-slate-400">image</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-sm">B07XJ8C8RL</td>
+<td class="px-6 py-4">
+<span class="text-slate-400 italic text-sm">Pendente...</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">12 Out 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 max-w-[150px]">
+<span class="material-symbols-outlined text-[16px] text-orange-500">shopping_cart</span>
+<span class="text-xs truncate text-slate-400">amazon.com.br/dp/...</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="font-bold text-sm">1,240</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400">
+                                            Pendente
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="px-3 py-1.5 bg-primary/10 text-primary rounded text-xs font-bold hover:bg-primary hover:text-white transition-all">Enriquecer</button>
+<button class="p-1.5 text-slate-400 hover:text-red-500 transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors group bg-primary/5 border-l-4 border-primary">
+<td class="px-6 py-4">
+<div class="h-12 w-12 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center overflow-hidden" data-alt="Miniatura de produto pendente">
+<span class="material-symbols-outlined text-slate-400">image</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-sm">B08N5WRW9X</td>
+<td class="px-6 py-4">
+<span class="text-slate-400 italic text-sm">Pendente...</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">11 Out 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 max-w-[150px]">
+<span class="material-symbols-outlined text-[16px] text-pink-500">share</span>
+<span class="text-xs truncate text-slate-400">instagram.com/p/...</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="font-bold text-sm">850</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400">
+                                            Pendente
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="px-3 py-1.5 bg-primary text-white rounded text-xs font-bold shadow-lg shadow-primary/30">Editando</button>
+<button class="p-1.5 text-slate-400 hover:text-red-500 transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors group">
+<td class="px-6 py-4">
+<div class="h-12 w-12 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center overflow-hidden" data-alt="Miniatura de produto pendente">
+<span class="material-symbols-outlined text-slate-400">image</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-sm">B09G96TFF7</td>
+<td class="px-6 py-4">
+<span class="text-slate-400 italic text-sm">Pendente...</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">10 Out 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 max-w-[150px]">
+<span class="material-symbols-outlined text-[16px] text-blue-400">link</span>
+<span class="text-xs truncate text-slate-400">tiktok.com/@user/...</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="font-bold text-sm">2,100</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400">
+                                            Pendente
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="px-3 py-1.5 bg-primary/10 text-primary rounded text-xs font-bold hover:bg-primary hover:text-white transition-all">Enriquecer</button>
+<button class="p-1.5 text-slate-400 hover:text-red-500 transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+<p class="text-sm text-slate-500">Exibindo 3 de 128 produtos detectados</p>
+<div class="flex gap-2">
+<button class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded text-sm disabled:opacity-50" disabled="">Anterior</button>
+<button class="px-3 py-1 bg-slate-200 dark:bg-slate-800 rounded text-sm hover:bg-primary hover:text-white transition-colors">Próximo</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Quick Enrichment Drawer -->
+<aside class="fixed right-0 top-[73px] bottom-0 w-[400px] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl z-30 flex flex-col">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<div>
+<h2 class="text-lg font-bold">Enriquecimento Rápido</h2>
+<p class="text-xs text-slate-500">ASIN: B08N5WRW9X</p>
+</div>
+<button class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-100">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-6 space-y-6">
+<!-- Title Input -->
+<div class="space-y-2">
+<label class="text-sm font-semibold block">Título do Produto</label>
+<input class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary text-sm" placeholder="Ex: Câmera Mirrorless Sony Alpha A7" type="text"/>
+</div>
+<!-- Category Selection -->
+<div class="space-y-2">
+<label class="text-sm font-semibold block">Categoria</label>
+<select class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary text-sm">
+<option value="">Selecionar categoria...</option>
+<option value="eletronicos">Eletrônicos</option>
+<option value="casa">Casa e Cozinha</option>
+<option value="moda">Moda</option>
+<option value="beleza">Beleza</option>
+</select>
+</div>
+<!-- Image Upload -->
+<div class="space-y-2">
+<label class="text-sm font-semibold block">Imagem Principal</label>
+<div class="border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl p-8 flex flex-col items-center justify-center text-center hover:border-primary transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-4xl text-slate-400 group-hover:text-primary mb-2">cloud_upload</span>
+<p class="text-sm font-medium">Clique para fazer upload</p>
+<p class="text-xs text-slate-500 mt-1">PNG, JPG ou WEBP (Max. 2MB)</p>
+</div>
+</div>
+<!-- Review Association -->
+<div class="space-y-2">
+<label class="text-sm font-semibold block">Vincular Review Associada</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">rate_review</span>
+<input class="w-full pl-10 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary text-sm" placeholder="Buscar review por título ou ID..." type="text"/>
+</div>
+<div class="mt-2 p-3 bg-slate-100 dark:bg-slate-800/50 rounded-lg border border-slate-200 dark:border-slate-700">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 bg-primary/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">article</span>
+</div>
+<div>
+<p class="text-xs font-bold truncate w-[200px]">Review: Melhores Câmeras 2024</p>
+<p class="text-[10px] text-slate-500">Atualizado há 2 dias</p>
+</div>
+<button class="ml-auto text-slate-400 hover:text-red-500">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Drawer Footer -->
+<div class="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 space-y-3">
+<button class="w-full py-3 bg-primary text-white font-bold rounded-lg shadow-lg shadow-primary/25 hover:bg-primary/90 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">check_circle</span> Salvar e Publicar
+                    </button>
+<button class="w-full py-3 text-red-500 font-semibold hover:bg-red-50 dark:hover:bg-red-900/10 rounded-lg transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">block</span> Ignorar Produto
+                    </button>
+</div>
+</aside>
+</div>
+</div>
+</body></html>

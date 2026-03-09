@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Logs de Auditoria do Sistema</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"],
+                        "mono": ["JetBrains Mono"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark px-6 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">shield_person</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight">Gestão de Afiliados</h2>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Painel</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Afiliados</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Pagamentos</a>
+<a class="text-primary text-sm font-bold border-b-2 border-primary pb-1" href="#">Logs de Auditoria</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-4">
+<label class="hidden lg:flex flex-col min-w-40 h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-slate-100 dark:bg-slate-800 border border-transparent focus-within:border-primary transition-all">
+<div class="text-slate-400 flex items-center justify-center pl-3">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full min-w-0 flex-1 bg-transparent border-none focus:ring-0 text-slate-900 dark:text-white placeholder:text-slate-500 text-sm px-2" placeholder="Pesquisar logs..."/>
+</div>
+</label>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg size-10 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg size-10 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="size-10 rounded-full bg-primary/20 border border-primary/30 overflow-hidden flex items-center justify-center">
+<img alt="Perfil Admin" class="size-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtkMbjHbIT5dL9fTgIJHjO_LhMj9kP9w5rDUz9LiD-_NkM_UPORnQAmpI2QGkTWbHt5OrGPnYLNyCU-fkcLAUDiIkSyMbfUqXK9FYfPbJdAhzXryN1ERW5fKRhCStaqCy-R-2Ok-LzZOBXQuBpIl2F6-Fnv4X8qNr5PPST7q_6q_MBYwwKnEGEqgidceHLKdFILXG4lttS11LAaHQWFLQl4Hyr-MX_F_51xFj8Xrie4rsOGXHcoh8ZHXurR_IjoTnG6hxPMMUUAdfu"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1">
+<aside class="hidden md:flex w-64 flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark p-4 gap-6">
+<div class="flex flex-col">
+<h3 class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 px-3">Console Admin</h3>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]">dashboard</span>
+<span class="text-sm font-semibold">Visão Geral</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]">monitoring</span>
+<span class="text-sm font-semibold">Status do Sistema</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary transition-all" href="#">
+<span class="material-symbols-outlined text-[22px] fill-[1]">security</span>
+<span class="text-sm font-bold">Logs de Auditoria</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]">lock_person</span>
+<span class="text-sm font-semibold">Política de Segurança</span>
+</a>
+</div>
+</div>
+<div class="mt-auto border-t border-slate-200 dark:border-slate-800 pt-4 px-3">
+<div class="flex items-center gap-3">
+<div class="size-2 rounded-full bg-green-500"></div>
+<span class="text-xs font-medium text-slate-500">Sistema: Operacional</span>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-w-0 bg-slate-50 dark:bg-background-dark/50">
+<div class="p-8 pb-4">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="space-y-1">
+<h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Logs de Auditoria do Sistema</h1>
+<p class="text-slate-500 dark:text-slate-400 max-w-2xl">Registro histórico detalhado de todas as ações administrativas, modificações de afiliados e eventos automáticos do sistema para fins de auditoria.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-all">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                            Exportar CSV
+                        </button>
+</div>
+</div>
+<div class="flex flex-wrap gap-3 mt-8">
+<button class="group flex h-10 items-center justify-center gap-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 text-slate-600 dark:text-slate-300 hover:border-primary transition-all">
+<span class="material-symbols-outlined text-[18px] text-slate-400 group-hover:text-primary">person</span>
+<span class="text-sm font-medium">Usuário</span>
+<span class="material-symbols-outlined text-[18px] text-slate-400 group-hover:text-primary">expand_more</span>
+</button>
+<button class="group flex h-10 items-center justify-center gap-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 text-slate-600 dark:text-slate-300 hover:border-primary transition-all">
+<span class="material-symbols-outlined text-[18px] text-slate-400 group-hover:text-primary">category</span>
+<span class="text-sm font-medium">Tipo de Ação</span>
+<span class="material-symbols-outlined text-[18px] text-slate-400 group-hover:text-primary">expand_more</span>
+</button>
+<button class="group flex h-10 items-center justify-center gap-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 text-slate-600 dark:text-slate-300 hover:border-primary transition-all">
+<span class="material-symbols-outlined text-[18px] text-slate-400 group-hover:text-primary">calendar_today</span>
+<span class="text-sm font-medium">Período</span>
+<span class="material-symbols-outlined text-[18px] text-slate-400 group-hover:text-primary">expand_more</span>
+</button>
+<div class="h-10 w-px bg-slate-200 dark:bg-slate-800 mx-1"></div>
+<button class="flex h-10 items-center justify-center gap-2 rounded-lg bg-primary/10 text-primary px-4 text-sm font-bold hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Limpar Filtros
+                    </button>
+</div>
+</div>
+<div class="px-8 py-4 flex-1">
+<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Data/Hora</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Usuário</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Ação</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Entidade</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Resumo</th>
+<th class="px-6 py-4 w-10"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer transition-colors">
+<td class="px-6 py-4 whitespace-nowrap font-mono text-sm text-slate-500 dark:text-slate-400">24/10/2023 14:32:01</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="size-7 rounded-full bg-orange-500/10 text-orange-500 flex items-center justify-center text-[10px] font-bold">AS</div>
+<span class="text-sm font-semibold dark:text-slate-200">Admin Sarah</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 dark:bg-green-500/10 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-500/20">
+                                            Pagamento Concluído
+                                        </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="font-mono text-sm text-primary bg-primary/5 px-2 py-0.5 rounded">P-99283</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400 max-w-md truncate">Aprovação manual de ganhos de Setembro via lote</td>
+<td class="px-6 py-4 text-right">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">chevron_right</span>
+</td>
+</tr>
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer transition-colors">
+<td class="px-6 py-4 whitespace-nowrap font-mono text-sm text-slate-500 dark:text-slate-400">24/10/2023 12:15:44</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="size-7 rounded-full bg-blue-500/10 text-blue-500 flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+</div>
+<span class="text-sm font-semibold dark:text-slate-200 italic text-slate-400">Sistema</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-500/10 text-slate-700 dark:text-slate-400 border border-slate-200 dark:border-slate-500/20">
+                                            Rotação de Chave
+                                        </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="font-mono text-sm text-primary bg-primary/5 px-2 py-0.5 rounded">SA-4412</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400 max-w-md truncate">Rotação mensal automática de contas de serviço da API</td>
+<td class="px-6 py-4 text-right">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">chevron_right</span>
+</td>
+</tr>
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer transition-colors">
+<td class="px-6 py-4 whitespace-nowrap font-mono text-sm text-slate-500 dark:text-slate-400">24/10/2023 10:05:12</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="size-7 rounded-full bg-purple-500/10 text-purple-500 flex items-center justify-center text-[10px] font-bold">GM</div>
+<span class="text-sm font-semibold dark:text-slate-200">Gerente de Parcerias</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-500/20">
+                                            Taxa Ajustada
+                                        </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="font-mono text-sm text-primary bg-primary/5 px-2 py-0.5 rounded">P-1102</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400 max-w-md truncate">Alteração de comissão de 5% para 7,5% para incentivo do Q4</td>
+<td class="px-6 py-4 text-right">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">chevron_right</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 bg-slate-50/50 dark:bg-slate-800/30 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<span class="text-sm text-slate-500 font-medium">Exibindo 1 a 3 de 2.841 registros</span>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-400 cursor-not-allowed">Anterior</button>
+<button class="px-3 py-1.5 rounded-lg bg-primary text-white text-sm font-bold shadow-md shadow-primary/20">1</button>
+<button class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 transition-all">2</button>
+<button class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 transition-all">Próximo</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<div class="fixed inset-y-0 right-0 w-[450px] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl z-[100] transform transition-transform translate-x-0">
+<div class="flex flex-col h-full">
+<div class="flex items-center justify-between p-6 border-b border-slate-200 dark:border-slate-800">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Detalhes do Log</h3>
+<p class="text-xs font-mono text-slate-500">ID: ev_8892_kj21</p>
+</div>
+<button class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-6 space-y-8">
+<section>
+<h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Metadados</h4>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1">
+<span class="text-xs text-slate-500">IP de Origem</span>
+<p class="text-sm font-mono font-medium">192.168.1.1</p>
+</div>
+<div class="space-y-1">
+<span class="text-xs text-slate-500">User Agent</span>
+<p class="text-sm font-mono font-medium truncate">Chrome/118.0.0 (MacOS)</p>
+</div>
+<div class="space-y-1">
+<span class="text-xs text-slate-500">ID da Sessão</span>
+<p class="text-sm font-mono font-medium">sess_9921_abc</p>
+</div>
+<div class="space-y-1">
+<span class="text-xs text-slate-500">Módulo</span>
+<p class="text-sm font-semibold">Pagamentos.Processador</p>
+</div>
+</div>
+</section>
+<section>
+<h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Alteração de Dados (JSON)</h4>
+<div class="rounded-lg bg-slate-950 p-4 font-mono text-xs leading-relaxed overflow-x-auto border border-slate-800">
+<pre class="text-slate-300">{
+  <span class="text-blue-400">"entidade"</span>: <span class="text-orange-300">"P-99283"</span>,
+  <span class="text-blue-400">"alteracoes"</span>: {
+    <span class="text-blue-400">"status"</span>: {
+      <span class="text-red-400">"de"</span>: <span class="text-orange-300">"pendente"</span>,
+      <span class="text-green-400">"para"</span>: <span class="text-orange-300">"concluido"</span>
+    },
+    <span class="text-blue-400">"concluido_em"</span>: {
+      <span class="text-green-400">"para"</span>: <span class="text-orange-300">"2023-10-24T14:32:01Z"</span>
+    },
+    <span class="text-blue-400">"aprovado_por"</span>: {
+      <span class="text-green-400">"para"</span>: <span class="text-orange-300">"user_sarah_01"</span>
+    }
+  }
+}</pre>
+</div>
+</section>
+</div>
+<div class="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
+<button class="w-full flex items-center justify-center gap-2 py-2.5 bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-white rounded-lg text-sm font-bold hover:bg-slate-300 dark:hover:bg-slate-700 transition-all">
+<span class="material-symbols-outlined text-[20px]">print</span>
+                    Imprimir Relatório de Auditoria
+                </button>
+</div>
+</div>
+</div>
+</div>
+
+</body></html>

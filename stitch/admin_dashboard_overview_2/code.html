@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Logs de Auditoria - UseiGostei</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "dark-bg": "#020617",
+                        "dark-card": "#0f172a",
+                        "sidebar-dark": "#020617",
+                        "border-slate": "#1e293b",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"],
+                        "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body { font-family: 'Manrope', sans-serif; @apply bg-dark-bg text-slate-200; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .sidebar-link-active {
+            background-color: rgba(13, 127, 242, 0.15);
+            color: #ffffff;
+            border-left: 3px solid #0d7ff2;
+        }
+        .sidebar-link:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 10px;
+        }
+        #audit-drawer:target {
+            transform: translateX(0);
+        }
+        .drawer-transition {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="flex min-h-screen">
+<aside class="w-64 bg-sidebar-dark border-r border-border-slate flex flex-col h-screen sticky top-0 overflow-y-auto z-20">
+<div class="p-6 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">package_2</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-sm font-bold leading-tight text-white uppercase tracking-tighter">UseiGostei</h1>
+<p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Painel Admin</p>
+</div>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<div class="px-3 py-2 text-[10px] font-bold text-slate-600 uppercase tracking-wider">Principal</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg sidebar-link transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg sidebar-link transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="text-sm font-medium">Parceiros</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg sidebar-link transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span class="text-sm font-medium">Produtos</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg sidebar-link transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">ads_click</span>
+<span class="text-sm font-medium">Cliques</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg sidebar-link transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+<span class="text-sm font-medium">Pedidos</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg sidebar-link transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="text-sm font-medium">Pagamentos</span>
+</a>
+<div class="px-3 py-4 text-[10px] font-bold text-slate-600 uppercase tracking-wider">Operacional</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg sidebar-link transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span class="text-sm font-medium">Relatórios</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg sidebar-link transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">splitscreen</span>
+<span class="text-sm font-medium">Regras de Roteamento</span>
+</a>
+<div class="px-3 py-4 text-[10px] font-bold text-slate-600 uppercase tracking-wider">Sistema</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg sidebar-link-active" href="#">
+<span class="material-symbols-outlined text-[20px]">security</span>
+<span class="text-sm font-medium">Auditoria</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg sidebar-link transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="text-sm font-medium">Configurações</span>
+</a>
+</nav>
+<div class="p-4 border-t border-border-slate">
+<div class="bg-dark-card p-3 rounded-lg border border-border-slate">
+<p class="text-[10px] font-bold text-slate-500 uppercase">Espaço em Disco</p>
+<div class="h-1.5 w-full bg-slate-800 rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-primary w-3/4"></div>
+</div>
+<p class="text-[10px] text-slate-400 mt-1">75% de 50GB usados</p>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-w-0 overflow-x-hidden relative">
+<header class="h-16 border-b border-border-slate flex items-center justify-between px-8 bg-dark-bg/80 backdrop-blur-md sticky top-0 z-10">
+<div class="flex items-center gap-4 flex-1">
+<h2 class="text-lg font-bold text-white">Logs de Auditoria do Sistema</h2>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-lg flex items-center justify-center text-slate-400 hover:bg-white/5 transition-colors relative">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-px h-6 bg-border-slate mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold leading-none text-white">Administrador</p>
+<p class="text-xs text-slate-500 mt-1">Super Admin</p>
+</div>
+<img alt="Avatar" class="w-9 h-9 rounded-full bg-primary/20 object-cover border border-border-slate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjUvMfK_TaVJm8TmlEKsboHTuc3RJT3pY1z45Wg7lRxWS1kMOzPN9TkAZvZZ11_GZ9TLlkQgBE63ypY1VvkKzPY9OL3U21Q-DtU0dNSn96aFTJTI-X4_JUuL3nlVXUGlMcROCgjxaMjvgn1jfcYvOlDkaywJhgGoe8zEm6BlHBkZ3uEdW9bHja5-85N95avnjeEiEjWxYwGAehggWeeFIzIjHG2ji-RAmJq6lcC7E5Zzsd-TvAauaGo6N9FsiEi6i26CsVRQkCu8mV"/>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-6">
+<div class="flex flex-col lg:flex-row justify-between gap-4">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-3 flex-1 max-w-4xl">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-[18px]">person</span>
+<select class="w-full pl-10 pr-4 py-2 bg-dark-card border border-border-slate rounded-lg text-sm text-slate-300 focus:ring-1 focus:ring-primary focus:border-primary outline-none appearance-none">
+<option>Todos Usuários</option>
+<option>Carlos Mendes</option>
+<option>Ana Paula</option>
+<option>João Silva</option>
+</select>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-[18px]">bolt</span>
+<select class="w-full pl-10 pr-4 py-2 bg-dark-card border border-border-slate rounded-lg text-sm text-slate-300 focus:ring-1 focus:ring-primary focus:border-primary outline-none appearance-none">
+<option>Todas Ações</option>
+<option>Criação</option>
+<option>Exclusão</option>
+<option>Pagamento</option>
+<option>Login</option>
+</select>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-[18px]">category</span>
+<select class="w-full pl-10 pr-4 py-2 bg-dark-card border border-border-slate rounded-lg text-sm text-slate-300 focus:ring-1 focus:ring-primary focus:border-primary outline-none appearance-none">
+<option>Todas Entidades</option>
+<option>Parceiro</option>
+<option>Produto</option>
+<option>Configuração</option>
+</select>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-[18px]">calendar_month</span>
+<input class="w-full pl-10 pr-4 py-2 bg-dark-card border border-border-slate rounded-lg text-sm text-slate-300 focus:ring-1 focus:ring-primary focus:border-primary outline-none" type="text" value="01/08/2024 - 31/08/2024"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 bg-primary text-white text-sm font-bold rounded-lg flex items-center justify-center gap-2 hover:bg-primary/90 transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+                    Exportar Log
+                </button>
+</div>
+</div>
+<div class="bg-dark-card border border-border-slate rounded-xl overflow-hidden shadow-2xl">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-900/50 border-b border-border-slate">
+<th class="px-6 py-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Data e Hora</th>
+<th class="px-6 py-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Usuário</th>
+<th class="px-6 py-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Ação</th>
+<th class="px-6 py-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Entidade</th>
+<th class="px-6 py-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider">ID Entidade</th>
+<th class="px-6 py-4 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Resumo</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-slate/50">
+<tr class="hover:bg-white/5 transition-colors cursor-pointer group" onclick="location.hash='audit-drawer'">
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="text-sm font-medium text-slate-300">24 Ago 2024</span>
+<span class="text-[10px] text-slate-500 block">14:32:15</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-indigo-500/20 flex items-center justify-center text-indigo-400 font-bold text-[10px]">CM</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-200">Carlos Mendes</span>
+<span class="text-[10px] text-slate-500">Admin</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 uppercase tracking-tight">Criação de Parceiro</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="text-xs font-medium text-slate-400">Parceiro</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="text-xs font-mono text-primary">#PRT-28491</span>
+</td>
+<td class="px-6 py-4 max-w-xs overflow-hidden text-ellipsis">
+<span class="text-xs text-slate-400 truncate block">Novo parceiro 'Amazon Sellers BR' integrado com sucesso.</span>
+</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors cursor-pointer group" onclick="location.hash='audit-drawer'">
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="text-sm font-medium text-slate-300">24 Ago 2024</span>
+<span class="text-[10px] text-slate-500 block">13:10:42</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-amber-400 font-bold text-[10px]">AS</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-200">Ana Souza</span>
+<span class="text-[10px] text-slate-500">Financeiro</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 uppercase tracking-tight">Pagamento Realizado</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="text-xs font-medium text-slate-400">Pagamento</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="text-xs font-mono text-primary">#PAY-88210</span>
+</td>
+<td class="px-6 py-4 max-w-xs overflow-hidden text-ellipsis">
+<span class="text-xs text-slate-400 truncate block">Aprovado pagamento de R$ 4.812,00 para Mariana Silva.</span>
+</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors cursor-pointer group" onclick="location.hash='audit-drawer'">
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="text-sm font-medium text-slate-300">23 Ago 2024</span>
+<span class="text-[10px] text-slate-500 block">18:45:01</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-rose-500/20 flex items-center justify-center text-rose-400 font-bold text-[10px]">JS</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-200">João Silva</span>
+<span class="text-[10px] text-slate-500">Super Admin</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20 uppercase tracking-tight">Exclusão de Regra</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="text-xs font-medium text-slate-400">Regra de Roteamento</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="text-xs font-mono text-primary">#RUL-1022</span>
+</td>
+<td class="px-6 py-4 max-w-xs overflow-hidden text-ellipsis">
+<span class="text-xs text-slate-400 truncate block">Removida regra de roteamento prioritário para categoria Eletrônicos.</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 bg-slate-900/30 border-t border-border-slate flex items-center justify-between">
+<span class="text-xs text-slate-500">Mostrando 1 a 10 de 1.450 logs</span>
+<div class="flex gap-2">
+<button class="px-3 py-1 border border-border-slate rounded bg-dark-bg text-xs font-bold hover:bg-slate-800 disabled:opacity-50">Anterior</button>
+<button class="px-3 py-1 border border-border-slate rounded bg-primary text-white text-xs font-bold">1</button>
+<button class="px-3 py-1 border border-border-slate rounded bg-dark-bg text-xs font-bold hover:bg-slate-800">2</button>
+<button class="px-3 py-1 border border-border-slate rounded bg-dark-bg text-xs font-bold hover:bg-slate-800">Próximo</button>
+</div>
+</div>
+</div>
+</div>
+<footer class="mt-auto p-8 border-t border-border-slate bg-dark-bg">
+<div class="flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-[11px] font-medium text-slate-600">© 2024 Plataforma SaaS UseiGostei. Sistema de Auditoria Interna. v2.4.0</p>
+<div class="flex gap-6">
+<a class="text-xs text-slate-500 hover:text-primary transition-colors" href="#">Status</a>
+<a class="text-xs text-slate-500 hover:text-primary transition-colors" href="#">Privacidade</a>
+<a class="text-xs text-slate-500 hover:text-primary transition-colors" href="#">Documentação</a>
+</div>
+</div>
+</footer>
+<div class="fixed inset-0 z-[60] invisible overflow-hidden pointer-events-none group" id="audit-drawer">
+<a class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm pointer-events-auto cursor-default" href="#"></a>
+<div class="absolute inset-y-0 right-0 max-w-xl w-full bg-dark-card border-l border-border-slate shadow-2xl translate-x-full group-target:translate-x-0 drawer-transition pointer-events-auto overflow-y-auto flex flex-col">
+<div class="p-6 border-b border-border-slate flex items-center justify-between sticky top-0 bg-dark-card/95 backdrop-blur z-10">
+<div>
+<h3 class="text-lg font-bold text-white">Detalhes da Ação</h3>
+<p class="text-xs text-slate-500 mt-1">Audit Log ID: #AUD-2948-X21</p>
+</div>
+<a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-slate-400">close</span>
+</a>
+</div>
+<div class="p-6 space-y-8 pb-12">
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 rounded-xl bg-slate-900 border border-border-slate/50">
+<p class="text-[10px] font-bold text-slate-500 uppercase mb-2">IP de Origem</p>
+<p class="text-sm font-mono text-slate-200">189.122.34.21</p>
+</div>
+<div class="p-4 rounded-xl bg-slate-900 border border-border-slate/50">
+<p class="text-[10px] font-bold text-slate-500 uppercase mb-2">Localização Estimada</p>
+<p class="text-sm text-slate-200">São Paulo, BR</p>
+</div>
+</div>
+<div>
+<h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">browser_updated</span>
+                        User Agent
+                    </h4>
+<div class="p-3 bg-slate-900/50 rounded-lg border border-border-slate/50">
+<p class="text-xs text-slate-400 leading-relaxed italic">Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36</p>
+</div>
+</div>
+<div>
+<h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">compare</span>
+                        Estado da Alteração
+                    </h4>
+<div class="grid grid-cols-1 gap-4">
+<div class="space-y-2">
+<span class="text-[10px] font-bold text-slate-500 px-2">ANTES</span>
+<div class="p-4 bg-rose-500/5 border border-rose-500/20 rounded-lg">
+<pre class="text-[11px] font-mono text-rose-300">"status": "pending",
+"commission": 0.00,
+"verification_date": null</pre>
+</div>
+</div>
+<div class="space-y-2">
+<span class="text-[10px] font-bold text-slate-500 px-2">DEPOIS</span>
+<div class="p-4 bg-emerald-500/5 border border-emerald-500/20 rounded-lg">
+<pre class="text-[11px] font-mono text-emerald-300">"status": "verified",
+"commission": 4812.00,
+"verification_date": "2024-08-24T13:10:42Z"</pre>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between mb-3">
+<h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">terminal</span>
+                            Metadata Completa (JSON)
+                        </h4>
+<button class="text-[10px] text-primary font-bold hover:underline">COPIAR JSON</button>
+</div>
+<div class="bg-slate-900 border border-border-slate rounded-lg overflow-hidden">
+<div class="flex items-center gap-1.5 px-4 py-2 border-b border-border-slate/50 bg-slate-800/50">
+<div class="w-2.5 h-2.5 rounded-full bg-rose-500/20"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-amber-500/20"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-emerald-500/20"></div>
+</div>
+<pre class="p-4 text-[11px] font-mono text-slate-400 custom-scrollbar overflow-x-auto whitespace-pre">{
+  "action": "PAYMENT_VERIFICATION",
+  "actor": {
+    "id": "u_987213",
+    "role": "FINANCE_ADMIN",
+    "email": "ana.souza@useigostei.com.br"
+  },
+  "entity": {
+    "type": "PAYMENT",
+    "id": "PAY-88210",
+    "reference": "Amazon_Mktp_Aug"
+  },
+  "context": {
+    "request_id": "req_ff29-001x-az",
+    "session_id": "sess_8829103",
+    "gateway": "STRIPE_BR",
+    "duration_ms": 142
+  }
+}</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<style type="text/tailwindcss">
+    #audit-drawer:target {
+        visibility: visible;
+        pointer-events: auto;
+    }
+</style>
+
+</body></html>

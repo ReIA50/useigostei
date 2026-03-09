@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gerador de Briefing Editorial - AffiliAdmin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined { font-size: 24px; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 flex flex-col bg-white dark:bg-background-dark">
+<div class="p-6">
+<div class="flex items-center gap-2 mb-8">
+<div class="bg-primary p-1.5 rounded-lg text-white">
+<span class="material-symbols-outlined">rocket_launch</span>
+</div>
+<div>
+<h1 class="text-lg font-extrabold tracking-tight">AffiliAdmin</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400">Gestão Editorial</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">lightbulb</span>
+<span class="text-sm font-medium">Oportunidades</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">description</span>
+<span class="text-sm font-medium">Briefings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-sm font-medium">Produtos</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Configurações</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-4">
+<button class="w-full bg-primary hover:bg-primary/90 text-white py-2.5 px-4 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined text-sm">add</span>
+                    Novo Briefing
+                </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- Header -->
+<header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark px-8 flex items-center justify-between shrink-0">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">edit_note</span>
+<h2 class="text-lg font-bold">Gerador de Briefing Editorial</h2>
+<div class="h-4 w-px bg-slate-200 dark:bg-slate-800 mx-2"></div>
+<nav class="flex items-center gap-6">
+<a class="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-primary" href="#">Visão Geral</a>
+<a class="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-primary" href="#">Histórico</a>
+<a class="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-primary underline decoration-2 underline-offset-8 decoration-primary" href="#">Template</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative group mr-4">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors absolute left-3 top-1/2 -translate-y-1/2 text-xl">search</span>
+<input class="pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary w-64 transition-all" placeholder="Buscar oportunidade..." type="text"/>
+</div>
+<button class="px-4 py-2 text-sm font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors">
+                        Salvar Rascunho
+                    </button>
+<button class="px-4 py-2 text-sm font-bold bg-primary/20 text-primary hover:bg-primary/30 rounded-lg transition-colors">
+                        Exportar para Redator
+                    </button>
+<button class="px-4 py-2 text-sm font-bold bg-primary text-white hover:bg-primary/90 rounded-lg shadow-lg shadow-primary/20 transition-all">
+                        Publicar Artigo
+                    </button>
+<div class="ml-4 h-8 w-8 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden ring-2 ring-primary/20">
+<img alt="Avatar do administrador" class="w-full h-full object-cover" data-alt="Avatar de perfil do usuário administrador" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyc2NToaJ6l2gOhNhyDhFsefiy5qeL5TzkLPH0aFih2oxDVr5G4eHRxDbBgXvFdy9xaq5Fd2r3thTz3CO3RNhz9ISMK3zN9CPuUuPp3af0xjSZqExvTuJyqGM17_7oRkYTkug2A_9aIaaCUsZbqqO9TrLEgEWsNdmvrg3kUoKuMEqsSGiuXMSpJaZPq43iF8H-mAmLenXHsxEp30qY4rHvYWjIj7xSIWjM3lgQhM5_SsR1rLQ0MrZO-EQFe9aEqK4jhuJ4R7O06Bpi"/>
+</div>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto no-scrollbar bg-slate-50 dark:bg-slate-950/50">
+<div class="max-w-[1200px] mx-auto p-8 flex gap-8">
+<!-- Editor Left Section -->
+<div class="flex-1 space-y-8">
+<!-- Briefing Meta -->
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">EM PRODUÇÃO</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">ID: #8829 • Atualizado há 12 min</span>
+</div>
+<h1 class="text-4xl font-black tracking-tight leading-tight">Melhores Teclados Mecânicos 2024: Guia de Compra Definitivo</h1>
+</div>
+<!-- Section 1: Product Data -->
+<section class="bg-white dark:bg-background-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-2 mb-6 text-primary">
+<span class="material-symbols-outlined">shopping_cart</span>
+<h3 class="font-bold text-lg">Seção 1: Dados do Produto (Amazon)</h3>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
+<p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">ASIN Principal</p>
+<p class="text-xl font-mono font-bold">B08CFSSZMC</p>
+</div>
+<div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
+<p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Preço Médio</p>
+<p class="text-xl font-bold">R$ 450,00</p>
+</div>
+<div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
+<p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Comissão Est.</p>
+<p class="text-xl font-bold text-emerald-500">8.5%</p>
+</div>
+</div>
+</section>
+<!-- Section 2: Structure -->
+<section class="bg-white dark:bg-background-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-2 mb-6 text-primary">
+<span class="material-symbols-outlined">account_tree</span>
+<h3 class="font-bold text-lg">Seção 2: Estrutura Sugerida</h3>
+</div>
+<div class="space-y-4">
+<div class="relative pl-8 before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:w-6 before:h-px before:bg-slate-300 dark:before:bg-slate-700">
+<div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-lg flex items-center justify-between group">
+<span class="text-sm font-bold text-slate-700 dark:text-slate-300"><span class="text-primary mr-2">H1:</span> Melhores Teclados Mecânicos de 2024</span>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors cursor-pointer">drag_indicator</span>
+</div>
+</div>
+<div class="relative pl-12 before:absolute before:left-4 before:top-1/2 before:-translate-y-1/2 before:w-6 before:h-px before:bg-slate-300 dark:before:bg-slate-700 before:border-l-2 before:border-slate-300 dark:before:border-slate-700 before:h-full before:-top-4">
+<div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-lg flex items-center justify-between group">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300"><span class="text-slate-400 mr-2">H2:</span> Por que investir em um teclado mecânico?</span>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors cursor-pointer">drag_indicator</span>
+</div>
+</div>
+<div class="relative pl-12 before:absolute before:left-4 before:top-1/2 before:-translate-y-1/2 before:w-6 before:h-px before:bg-slate-300 dark:before:bg-slate-700 before:border-l-2 before:border-slate-300 dark:before:border-slate-700 before:h-full before:-top-4">
+<div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-lg flex items-center justify-between group border-2 border-dashed border-primary/20">
+<input class="bg-transparent border-none text-sm w-full focus:ring-0 italic text-slate-400" placeholder="Adicionar recomendação de H2..." type="text"/>
+<span class="material-symbols-outlined text-primary cursor-pointer">add_circle</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Pros & Cons -->
+<section class="bg-white dark:bg-background-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-2 mb-6 text-primary">
+<span class="material-symbols-outlined">thumbs_up_down</span>
+<h3 class="font-bold text-lg">Seção 3: Pontos Fortes e Fracos</h3>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div class="space-y-3">
+<label class="text-xs font-bold text-emerald-500 flex items-center gap-1 uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm">add</span> Pontos Positivos
+                                    </label>
+<textarea class="w-full bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:ring-emerald-500 placeholder:text-slate-400" placeholder="Ex: Switches duráveis, Iluminação RGB customizável..." rows="4"></textarea>
+</div>
+<div class="space-y-3">
+<label class="text-xs font-bold text-rose-500 flex items-center gap-1 uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm">remove</span> Pontos Negativos
+                                    </label>
+<textarea class="w-full bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:ring-rose-500 placeholder:text-slate-400" placeholder="Ex: Preço elevado, Software de configuração pesado..." rows="4"></textarea>
+</div>
+</div>
+</section>
+<!-- Section 4: Automated Affiliate Links -->
+<section class="bg-white dark:bg-background-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">link</span>
+<h3 class="font-bold text-lg">Seção 4: Links de Afiliados Automatizados</h3>
+</div>
+<button class="text-xs font-bold text-primary flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-sm">refresh</span> Atualizar Links
+                                </button>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-900 rounded-lg border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3 overflow-hidden">
+<div class="size-8 rounded bg-orange-500/10 text-orange-500 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-sm">shopping_bag</span>
+</div>
+<span class="text-sm font-mono truncate text-slate-600 dark:text-slate-400">https://amzn.to/aff_teclado_2024_01</span>
+</div>
+<button class="flex items-center gap-2 px-3 py-1 bg-white dark:bg-slate-800 text-xs font-bold rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-sm">content_copy</span> Copiar
+                                    </button>
+</div>
+<div class="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-900 rounded-lg border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3 overflow-hidden">
+<div class="size-8 rounded bg-orange-500/10 text-orange-500 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-sm">shopping_bag</span>
+</div>
+<span class="text-sm font-mono truncate text-slate-600 dark:text-slate-400">https://amzn.to/aff_teclado_2024_v2</span>
+</div>
+<button class="flex items-center gap-2 px-3 py-1 bg-white dark:bg-slate-800 text-xs font-bold rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-sm">content_copy</span> Copiar
+                                    </button>
+</div>
+</div>
+</section>
+<!-- Rich Text Notes -->
+<section class="bg-white dark:bg-background-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<h3 class="font-bold text-lg mb-4">Anotações do Editor</h3>
+<div class="border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
+<div class="bg-slate-50 dark:bg-slate-900 px-4 py-2 border-b border-slate-200 dark:border-slate-800 flex items-center gap-4">
+<button class="material-symbols-outlined text-lg text-slate-600 dark:text-slate-400 hover:text-primary">format_bold</button>
+<button class="material-symbols-outlined text-lg text-slate-600 dark:text-slate-400 hover:text-primary">format_italic</button>
+<button class="material-symbols-outlined text-lg text-slate-600 dark:text-slate-400 hover:text-primary">format_list_bulleted</button>
+<button class="material-symbols-outlined text-lg text-slate-600 dark:text-slate-400 hover:text-primary">format_list_numbered</button>
+<div class="w-px h-4 bg-slate-300 dark:bg-slate-700"></div>
+<button class="material-symbols-outlined text-lg text-slate-600 dark:text-slate-400 hover:text-primary">link</button>
+<button class="material-symbols-outlined text-lg text-slate-600 dark:text-slate-400 hover:text-primary">image</button>
+</div>
+<textarea class="w-full bg-white dark:bg-background-dark border-none focus:ring-0 text-sm p-4 placeholder:text-slate-400" placeholder="Escreva aqui as orientações específicas para o redator..." rows="6"></textarea>
+</div>
+</section>
+</div>
+<!-- Sidebar: References & Recommendations -->
+<aside class="w-80 space-y-6 shrink-0">
+<div class="bg-white dark:bg-background-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm sticky top-0">
+<h4 class="text-sm font-bold uppercase tracking-widest text-slate-500 mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">travel_explore</span> Referências Rápidas
+                            </h4>
+<div class="space-y-6">
+<!-- Concorrentes -->
+<div>
+<p class="text-xs font-bold mb-3 text-slate-400 uppercase tracking-tighter">Artigos Concorrentes</p>
+<div class="space-y-3">
+<a class="block group" href="#">
+<p class="text-sm font-semibold group-hover:text-primary line-clamp-1 transition-colors">TechRadar: Best Mechanical Keyboards 2024</p>
+<p class="text-xs text-slate-400">Autoridade: 89 • Cliques Est: 45k</p>
+</a>
+<a class="block group" href="#">
+<p class="text-sm font-semibold group-hover:text-primary line-clamp-1 transition-colors">RTINGS: Keyboard Reviews &amp; Tests</p>
+<p class="text-xs text-slate-400">Autoridade: 92 • Cliques Est: 120k</p>
+</a>
+</div>
+</div>
+<hr class="border-slate-100 dark:border-slate-800"/>
+<!-- Produtos Similares -->
+<div>
+<p class="text-xs font-bold mb-3 text-slate-400 uppercase tracking-tighter">Produtos Similares (Upsell)</p>
+<div class="space-y-4">
+<div class="flex gap-3">
+<div class="size-12 bg-slate-100 dark:bg-slate-900 rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-slate-400">keyboard</span>
+</div>
+<div>
+<p class="text-xs font-bold leading-tight line-clamp-2">Keychron K2 Wireless Mechanical Keyboard</p>
+<p class="text-xs text-emerald-500 font-bold mt-1">R$ 599,00</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="size-12 bg-slate-100 dark:bg-slate-900 rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-slate-400">keyboard</span>
+</div>
+<div>
+<p class="text-xs font-bold leading-tight line-clamp-2">Logitech G Pro X Mechanical TKL</p>
+<p class="text-xs text-emerald-500 font-bold mt-1">R$ 829,00</p>
+</div>
+</div>
+</div>
+</div>
+<hr class="border-slate-100 dark:border-slate-800"/>
+<!-- Keywords -->
+<div>
+<p class="text-xs font-bold mb-3 text-slate-400 uppercase tracking-tighter">Palavras-chave Foco</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-slate-100 dark:bg-slate-900 text-[10px] font-bold rounded uppercase">teclado gamer</span>
+<span class="px-2 py-1 bg-slate-100 dark:bg-slate-900 text-[10px] font-bold rounded uppercase">melhor custo benefício</span>
+<span class="px-2 py-1 bg-slate-100 dark:bg-slate-900 text-[10px] font-bold rounded uppercase">switch azul</span>
+<span class="px-2 py-1 bg-slate-100 dark:bg-slate-900 text-[10px] font-bold rounded uppercase">amazon brasil</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Actions Float -->
+<div class="bg-primary/5 border border-primary/20 p-4 rounded-xl space-y-3">
+<p class="text-xs font-bold text-primary uppercase text-center">IA Sugestão</p>
+<p class="text-[11px] text-center text-slate-600 dark:text-slate-400">Baseado no ASIN, este produto tem alta taxa de devolução. Recomende a garantia estendida.</p>
+<button class="w-full bg-primary/10 hover:bg-primary/20 text-primary py-2 rounded-lg text-xs font-bold transition-all">
+                                Adicionar aos Pontos Negativos
+                            </button>
+</div>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</body></html>

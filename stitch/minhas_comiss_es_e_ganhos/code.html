@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Minhas Comissões e Ganhos - UseiGostei</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 flex-shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col">
+<div class="p-6 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-base font-bold leading-tight">UseiGostei</h1>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium">Portal do Parceiro</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">link</span>
+<span class="text-sm font-medium">Meus Links</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary" href="#">
+<span class="material-symbols-outlined text-primary">payments</span>
+<span class="text-sm font-semibold">Minhas Comissões</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="text-sm font-medium">Minha Conta</span>
+</a>
+</nav>
+<div class="p-4 mt-auto border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 px-2 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800">
+<img alt="Partner Avatar" class="w-10 h-10 rounded-full" data-alt="User profile picture of the partner" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmL6e_UMM6KrDWZrY-0LxpaB3iVGYpot2xiCJwx3JLgYoAO3BtLIScUv7c_5JQi8mrXnheTHI2ybhQdR5PzcYH1mBRSw8RViNEaWuN12Q9wFiZvMGTv6nHtKj_Iw3OX3cnpC50iWMCBtDx1hM4b6qEqbFcQ0r0T-CrPBxNIG1YdNIXEQqwjGgRu44AEVRKQdHOOEAMIenePt8rqEJL_nk7F3Z-6pR003vXn4XptL3kjeZOsw2Urn0TKAmCPlDKF6FsV8F2N79M64Xr"/>
+<div class="flex flex-col min-w-0">
+<span class="text-sm font-bold truncate">João Silva</span>
+<span class="text-xs text-slate-500 truncate">Sócio Ouro</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col overflow-y-auto bg-slate-50 dark:bg-background-dark/50">
+<!-- Header -->
+<header class="h-16 flex items-center justify-between px-8 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-10">
+<div class="flex items-center gap-2">
+<h2 class="text-xl font-bold text-slate-900 dark:text-white">Minhas Comissões</h2>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-px bg-slate-200 dark:bg-slate-800 mx-2"></div>
+<button class="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+                        Solicitar Saque
+                    </button>
+</div>
+</header>
+<div class="p-8 space-y-8 max-w-7xl mx-auto w-full">
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm group hover:border-primary/50 transition-colors">
+<div class="flex justify-between items-start mb-4">
+<span class="p-2 bg-yellow-500/10 text-yellow-500 rounded-lg">
+<span class="material-symbols-outlined">pending_actions</span>
+</span>
+<span class="text-green-500 text-xs font-bold bg-green-500/10 px-2 py-1 rounded-full">+5.2%</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Comissões Pendentes</p>
+<h3 class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">R$ 1.250,00</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm group hover:border-primary/50 transition-colors">
+<div class="flex justify-between items-start mb-4">
+<span class="p-2 bg-blue-500/10 text-blue-500 rounded-lg">
+<span class="material-symbols-outlined">verified</span>
+</span>
+<span class="text-green-500 text-xs font-bold bg-green-500/10 px-2 py-1 rounded-full">+12.5%</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Comissões Aprovadas</p>
+<h3 class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">R$ 3.420,50</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm group hover:border-primary/50 transition-colors">
+<div class="flex justify-between items-start mb-4">
+<span class="p-2 bg-primary/10 text-primary rounded-lg">
+<span class="material-symbols-outlined">payments</span>
+</span>
+<span class="text-slate-400 text-xs font-bold bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-full">-2.1%</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Comissões Pagas</p>
+<h3 class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">R$ 12.800,00</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm group hover:border-primary/50 transition-colors">
+<div class="flex justify-between items-start mb-4">
+<span class="p-2 bg-purple-500/10 text-purple-500 rounded-lg">
+<span class="material-symbols-outlined">ads_click</span>
+</span>
+<span class="text-green-500 text-xs font-bold bg-green-500/10 px-2 py-1 rounded-full">+18.3%</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Total de Cliques</p>
+<h3 class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">45.230</h3>
+</div>
+</div>
+<!-- Filters and Table Container -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Histórico de Desempenho</h3>
+<div class="flex items-center gap-3">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">calendar_today</span>
+<select class="bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-sm rounded-lg pl-10 pr-8 py-2 focus:ring-primary focus:border-primary text-slate-600 dark:text-slate-300">
+<option>Últimos 30 dias</option>
+<option>Últimos 3 meses</option>
+<option>Este ano</option>
+<option>Todo o período</option>
+</select>
+</div>
+<button class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                                Exportar
+                            </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider">
+<th class="px-6 py-4 font-bold">Período</th>
+<th class="px-6 py-4 font-bold">Cliques</th>
+<th class="px-6 py-4 font-bold">Pedidos</th>
+<th class="px-6 py-4 font-bold">Valor Aprovado</th>
+<th class="px-6 py-4 font-bold">Valor Pago</th>
+<th class="px-6 py-4 font-bold">Status</th>
+<th class="px-6 py-4 font-bold text-right">Ação</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+<td class="px-6 py-4 text-slate-900 dark:text-slate-100 font-medium">01/11/2023 - 30/11/2023</td>
+<td class="px-6 py-4">12.450</td>
+<td class="px-6 py-4">421</td>
+<td class="px-6 py-4 font-semibold">R$ 1.450,20</td>
+<td class="px-6 py-4">R$ 0,00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300">
+<span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span>
+                                            Processando
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline font-semibold">Detalhes</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+<td class="px-6 py-4 text-slate-900 dark:text-slate-100 font-medium">01/10/2023 - 31/10/2023</td>
+<td class="px-6 py-4">15.200</td>
+<td class="px-6 py-4">580</td>
+<td class="px-6 py-4 font-semibold">R$ 2.100,00</td>
+<td class="px-6 py-4 text-green-600 dark:text-green-400 font-semibold">R$ 2.100,00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300">
+<span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>
+                                            Pago
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline font-semibold">Detalhes</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+<td class="px-6 py-4 text-slate-900 dark:text-slate-100 font-medium">01/09/2023 - 30/09/2023</td>
+<td class="px-6 py-4">11.890</td>
+<td class="px-6 py-4">390</td>
+<td class="px-6 py-4 font-semibold">R$ 1.840,00</td>
+<td class="px-6 py-4 text-green-600 dark:text-green-400 font-semibold">R$ 1.840,00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300">
+<span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>
+                                            Pago
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline font-semibold">Detalhes</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+<td class="px-6 py-4 text-slate-900 dark:text-slate-100 font-medium">01/08/2023 - 31/08/2023</td>
+<td class="px-6 py-4">9.500</td>
+<td class="px-6 py-4">210</td>
+<td class="px-6 py-4 font-semibold">R$ 980,50</td>
+<td class="px-6 py-4 text-green-600 dark:text-green-400 font-semibold">R$ 980,50</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300">
+<span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>
+                                            Pago
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline font-semibold">Detalhes</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<p class="text-xs text-slate-500 dark:text-slate-400">Mostrando 1-4 de 24 meses</p>
+<div class="flex items-center gap-2">
+<button class="p-1 rounded border border-slate-200 dark:border-slate-700 text-slate-400 cursor-not-allowed">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-white text-xs font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded text-slate-600 dark:text-slate-400 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded text-slate-600 dark:text-slate-400 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700">3</button>
+<button class="p-1 rounded border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Transparency Banner -->
+<div class="bg-primary/5 border border-primary/20 rounded-xl p-6 flex flex-col md:flex-row items-center gap-6">
+<div class="bg-primary/10 p-3 rounded-full text-primary">
+<span class="material-symbols-outlined text-4xl">shield</span>
+</div>
+<div class="flex-1 text-center md:text-left">
+<h4 class="text-slate-900 dark:text-white font-bold mb-1">Compromisso com a Transparência</h4>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            Nossos dados são atualizados em tempo real. Se você notar qualquer discrepância em suas comissões, entre em contato com nossa equipe de suporte dedicada ao parceiro.
+                        </p>
+</div>
+<button class="whitespace-nowrap bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-6 py-2 rounded-lg text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-all">
+                        Suporte ao Parceiro
+                    </button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

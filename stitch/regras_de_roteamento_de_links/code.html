@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Regras de Roteamento - UseiGostei SaaS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 flex flex-col bg-white dark:bg-background-dark">
+<div class="p-6 flex items-center gap-3">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">dataset</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight">UseiGostei</h1>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined leading-none">account_tree</span>
+<span class="text-sm font-medium">Router Rules</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">ads_click</span>
+<span class="text-sm font-medium">Campaigns</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Partners</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">extension</span>
+<span class="text-sm font-medium">Integrations</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 px-3 py-2">
+<div class="size-10 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User avatar profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAo9vhpbDsC6NeNZWW6PJTmcSVSEKruT_oE2D25dz6jpnbVZ1GXef0u6aXppod5aPHTUFIYrkm74ESub8Ro59lLLbYlBeuacgDgSQxmuBtRF8FniQn8gF8HG6Iml9vO5iof48EkiQ0gtFgbi0pc0MUZLl6B7SkGBZi9Ti5gbr1e04cZL61SPeS7zi7VEJsTuO3h-8yaq-5sSIntE2xST14PVdF5D0aaTvnkkSwT4_OA1HeT5MAR0Z6hZBckD_1ve8jU2_BLtwhRuN4D"/>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-semibold truncate">Admin User</p>
+<p class="text-xs text-slate-500 truncate">Pro Plan</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col overflow-y-auto bg-slate-50 dark:bg-[#0b1118]">
+<!-- Header -->
+<header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark flex items-center justify-between px-8 sticky top-0 z-10">
+<h2 class="text-lg font-bold">Configuração de Regras</h2>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-slate-100 dark:bg-slate-800 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary w-64" placeholder="Buscar regra..." type="text"/>
+</div>
+<button class="flex items-center justify-center p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span> Nova Regra
+                    </button>
+</div>
+</header>
+<div class="p-8 max-w-7xl mx-auto w-full space-y-8">
+<!-- A) Configuração Padrão -->
+<section>
+<div class="flex items-center gap-2 mb-4">
+<div class="size-6 bg-primary/20 rounded flex items-center justify-center text-primary font-bold text-xs">A</div>
+<h3 class="text-lg font-bold">Configuração Global Fallback</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-3 text-primary mb-3">
+<span class="material-symbols-outlined">public</span>
+<span class="text-xs font-bold uppercase tracking-wider text-slate-500">Marketplace</span>
+</div>
+<p class="text-xl font-bold">Amazon BR</p>
+<p class="text-xs text-slate-500 mt-1">Região padrão de fallback</p>
+</div>
+<div class="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-3 text-primary mb-3">
+<span class="material-symbols-outlined">label</span>
+<span class="text-xs font-bold uppercase tracking-wider text-slate-500">Tracking ID</span>
+</div>
+<p class="text-xl font-bold">useigostei-20</p>
+<p class="text-xs text-slate-500 mt-1">ID global obrigatório</p>
+</div>
+<div class="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-3 text-primary mb-3">
+<span class="material-symbols-outlined">timer</span>
+<span class="text-xs font-bold uppercase tracking-wider text-slate-500">Duração Cookie</span>
+</div>
+<p class="text-xl font-bold">30 Dias</p>
+<p class="text-xs text-slate-500 mt-1">Janela de atribuição</p>
+</div>
+<div class="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-3 text-primary mb-3">
+<span class="material-symbols-outlined">near_me</span>
+<span class="text-xs font-bold uppercase tracking-wider text-slate-500">Fallback</span>
+</div>
+<p class="text-xl font-bold">Home Redirect</p>
+<p class="text-xs text-slate-500 mt-1">Ação se sem regra ativa</p>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 space-y-8">
+<!-- B) Regras por Parceiro -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<div class="size-6 bg-primary/20 rounded flex items-center justify-center text-primary font-bold text-xs">B</div>
+<h3 class="text-lg font-bold">Regras por Parceiro</h3>
+</div>
+<button class="text-primary text-sm font-semibold hover:underline">Ver todos</button>
+</div>
+<div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+<table class="w-full text-left text-sm border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 uppercase text-[10px] font-bold tracking-widest border-b border-slate-200 dark:border-slate-800">
+<th class="px-4 py-3">Parceiro</th>
+<th class="px-4 py-3">Tracking ID</th>
+<th class="px-4 py-3">Prioridade</th>
+<th class="px-4 py-3">Status</th>
+<th class="px-4 py-3 text-right">Ações</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-4 py-4 flex items-center gap-2 font-semibold">
+<div class="size-6 rounded bg-orange-500/10 text-orange-500 flex items-center justify-center"><span class="material-symbols-outlined text-xs">shopping_bag</span></div>
+                                                Shopee BR
+                                            </td>
+<td class="px-4 py-4 font-mono text-xs">shopee-aff-01</td>
+<td class="px-4 py-4 text-center">
+<span class="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-xs">P1</span>
+</td>
+<td class="px-4 py-4">
+<span class="flex items-center gap-1.5 text-emerald-500 font-medium">
+<span class="size-1.5 rounded-full bg-emerald-500"></span> Ativo
+                                                </span>
+</td>
+<td class="px-4 py-4 text-right">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="p-1 hover:text-primary transition-colors ml-2"><span class="material-symbols-outlined text-sm">settings</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-4 py-4 flex items-center gap-2 font-semibold">
+<div class="size-6 rounded bg-blue-500/10 text-blue-500 flex items-center justify-center"><span class="material-symbols-outlined text-xs">shopping_cart</span></div>
+                                                Mercado Livre
+                                            </td>
+<td class="px-4 py-4 font-mono text-xs">ml-partner-x</td>
+<td class="px-4 py-4 text-center">
+<span class="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-xs">P2</span>
+</td>
+<td class="px-4 py-4">
+<span class="flex items-center gap-1.5 text-emerald-500 font-medium">
+<span class="size-1.5 rounded-full bg-emerald-500"></span> Ativo
+                                                </span>
+</td>
+<td class="px-4 py-4 text-right">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="p-1 hover:text-primary transition-colors ml-2"><span class="material-symbols-outlined text-sm">settings</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-4 py-4 flex items-center gap-2 font-semibold text-slate-400">
+<div class="size-6 rounded bg-slate-500/10 text-slate-500 flex items-center justify-center"><span class="material-symbols-outlined text-xs">store</span></div>
+                                                Magalu
+                                            </td>
+<td class="px-4 py-4 font-mono text-xs text-slate-500">mag-default</td>
+<td class="px-4 py-4 text-center">
+<span class="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-xs">P3</span>
+</td>
+<td class="px-4 py-4">
+<span class="flex items-center gap-1.5 text-slate-500 font-medium">
+<span class="size-1.5 rounded-full bg-slate-500"></span> Pausado
+                                                </span>
+</td>
+<td class="px-4 py-4 text-right text-slate-400">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="p-1 hover:text-primary transition-colors ml-2"><span class="material-symbols-outlined text-sm">settings</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- C) Regras por Campanha -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<div class="size-6 bg-primary/20 rounded flex items-center justify-center text-primary font-bold text-xs">C</div>
+<h3 class="text-lg font-bold">Regras por Campanha (UTMs)</h3>
+</div>
+<button class="text-primary text-sm font-semibold hover:underline">Configurar UTMs</button>
+</div>
+<div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+<table class="w-full text-left text-sm border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 uppercase text-[10px] font-bold tracking-widest border-b border-slate-200 dark:border-slate-800">
+<th class="px-4 py-3">Campanha</th>
+<th class="px-4 py-3">Origem/Mídia</th>
+<th class="px-4 py-3">Marketplace</th>
+<th class="px-4 py-3">Status</th>
+<th class="px-4 py-3 text-right">Ações</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-4 py-4 font-semibold">Black Friday 2024</td>
+<td class="px-4 py-4 text-xs font-medium"><span class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">fb_ads</span> / <span class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">cpc</span></td>
+<td class="px-4 py-4">Amazon US</td>
+<td class="px-4 py-4">
+<span class="flex items-center gap-1.5 text-emerald-500 font-medium">
+<span class="size-1.5 rounded-full bg-emerald-500"></span> Ativo
+                                                </span>
+</td>
+<td class="px-4 py-4 text-right">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="p-1 hover:text-primary transition-colors ml-2"><span class="material-symbols-outlined text-sm">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-4 py-4 font-semibold">Influencer Promo</td>
+<td class="px-4 py-4 text-xs font-medium"><span class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">instagram</span> / <span class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">bio</span></td>
+<td class="px-4 py-4">Amazon BR</td>
+<td class="px-4 py-4">
+<span class="flex items-center gap-1.5 text-emerald-500 font-medium">
+<span class="size-1.5 rounded-full bg-emerald-500"></span> Ativo
+                                                </span>
+</td>
+<td class="px-4 py-4 text-right">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="p-1 hover:text-primary transition-colors ml-2"><span class="material-symbols-outlined text-sm">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- D) Simulador de Roteamento -->
+<div class="lg:col-span-1">
+<section class="sticky top-24">
+<div class="flex items-center gap-2 mb-4">
+<div class="size-6 bg-primary/20 rounded flex items-center justify-center text-primary font-bold text-xs">D</div>
+<h3 class="text-lg font-bold">Simulador de Link</h3>
+</div>
+<div class="p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl">
+<p class="text-sm text-slate-500 mb-6">Teste suas regras em tempo real antes de publicar.</p>
+<form class="space-y-4">
+<div>
+<label class="block text-xs font-bold uppercase text-slate-400 mb-1">Referência do Parceiro (pid)</label>
+<input class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-primary focus:border-primary" placeholder="ex: inst_123" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase text-slate-400 mb-1">ID da Campanha</label>
+<input class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-primary focus:border-primary" placeholder="ex: blackfriday" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-bold uppercase text-slate-400 mb-1">ASIN / SKU</label>
+<input class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-primary focus:border-primary" placeholder="B08N5WRWJ5" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase text-slate-400 mb-1">País/ISO</label>
+<select class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-primary focus:border-primary">
+<option>Brasil (BR)</option>
+<option>Estados Unidos (US)</option>
+<option>Espanha (ES)</option>
+</select>
+</div>
+</div>
+<button class="w-full bg-primary text-white py-3 rounded-lg font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:bg-primary/90 transition-colors" type="button">
+<span class="material-symbols-outlined text-sm">play_circle</span> Simular Roteamento
+                                    </button>
+</form>
+<div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
+<h4 class="text-xs font-bold uppercase text-slate-400 mb-3 flex items-center justify-between">
+                                        Resultado da Simulação
+                                        <span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-500 rounded text-[10px]">Sucesso</span>
+</h4>
+<div class="bg-slate-50 dark:bg-slate-950 p-4 rounded-lg border border-dashed border-slate-200 dark:border-slate-800">
+<p class="text-[10px] text-slate-500 mb-1 uppercase font-bold tracking-tight">URL de Destino Final</p>
+<p class="text-xs font-mono break-all text-primary">https://www.amazon.com.br/dp/B08N5WRWJ5?tag=useigostei-20&amp;ascsubtag=inst_123</p>
+<div class="mt-4 grid grid-cols-2 gap-2 text-[10px]">
+<div class="p-2 rounded bg-slate-100 dark:bg-slate-900">
+<p class="text-slate-500">Regra Aplicada</p>
+<p class="font-bold">Global Fallback</p>
+</div>
+<div class="p-2 rounded bg-slate-100 dark:bg-slate-900">
+<p class="text-slate-500">Tempo Exec.</p>
+<p class="font-bold">14ms</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="mt-auto py-6 px-8 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center text-xs text-slate-500">
+<p>© 2024 UseiGostei SaaS - Painel Administrativo</p>
+<div class="flex gap-4">
+<a class="hover:text-primary" href="#">Documentação</a>
+<a class="hover:text-primary" href="#">Suporte</a>
+<a class="hover:text-primary" href="#">Logs de API</a>
+</div>
+</footer>
+</main>
+</div>
+</body></html>

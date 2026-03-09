@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Relatório de Pedidos e Conversões - AffiliAdmin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#0a0f14",
+                        "card-dark": "#111821",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined { font-size: 20px; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .status-badge-pendente { @apply bg-amber-500/10 text-amber-500 border border-amber-500/20; }
+        .status-badge-aprovado { @apply bg-blue-500/10 text-blue-500 border border-blue-500/20; }
+        .status-badge-pago { @apply bg-emerald-500/10 text-emerald-500 border border-emerald-500/20; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+<div class="flex h-screen overflow-hidden">
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 flex flex-col bg-white dark:bg-card-dark">
+<div class="p-6">
+<div class="flex items-center gap-2 mb-8">
+<div class="bg-primary p-1.5 rounded-lg text-white">
+<span class="material-symbols-outlined">rocket_launch</span>
+</div>
+<div>
+<h1 class="text-lg font-extrabold tracking-tight">AffiliAdmin</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400">Gestão de Afiliados</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">receipt_long</span>
+<span class="text-sm font-medium">Pedidos</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="text-sm font-medium">Briefings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Parceiros</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-sm font-medium">Relatórios</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Configurações</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-4 border-t border-slate-200 dark:border-slate-800">
+<button class="w-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 py-2.5 px-4 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined text-sm">upload_file</span>
+                Importar Relatório
+            </button>
+</div>
+</aside>
+<main class="flex-1 flex flex-col overflow-hidden">
+<header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-card-dark px-8 flex items-center justify-between shrink-0">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">assessment</span>
+<h2 class="text-lg font-bold">Relatório de Pedidos e Conversões</h2>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors absolute left-3 top-1/2 -translate-y-1/2">search</span>
+<input class="pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary w-64 transition-all" placeholder="ID do Pedido ou ASIN..." type="text"/>
+</div>
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-8 w-px bg-slate-200 dark:bg-slate-800 mx-1"></div>
+<div class="flex items-center gap-3 pl-2">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold leading-none">Admin User</p>
+<p class="text-[10px] text-slate-500 mt-1 uppercase">Administrador</p>
+</div>
+<div class="h-9 w-9 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden ring-2 ring-primary/20">
+<img alt="Avatar do administrador" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyc2NToaJ6l2gOhNhyDhFsefiy5qeL5TzkLPH0aFih2oxDVr5G4eHRxDbBgXvFdy9xaq5Fd2r3thTz3CO3RNhz9ISMK3zN9CPuUuPp3af0xjSZqExvTuJyqGM17_7oRkYTkug2A_9aIaaCUsZbqqO9TrLEgEWsNdmvrg3kUoKuMEqsSGiuXMSpJaZPq43iF8H-mAmLenXHsxEp30qY4rHvYWjIj7xSIWjM3lgQhM5_SsR1rLQ0MrZO-EQFe9aEqK4jhuJ4R7O06Bpi"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto no-scrollbar bg-slate-50 dark:bg-slate-950/50 p-8">
+<div class="max-w-[1400px] mx-auto space-y-6">
+<div class="grid grid-cols-4 gap-4">
+<div class="bg-white dark:bg-card-dark p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Total de Vendas</p>
+<p class="text-2xl font-black">R$ 42.580,00</p>
+<div class="mt-2 flex items-center gap-1 text-emerald-500">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="text-xs font-bold">+12.5% vs mês anterior</span>
+</div>
+</div>
+<div class="bg-white dark:bg-card-dark p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Comissão Total</p>
+<p class="text-2xl font-black text-primary">R$ 3.842,50</p>
+<div class="mt-2 flex items-center gap-1 text-slate-400">
+<span class="text-xs">Ticket Médio: R$ 342,00</span>
+</div>
+</div>
+<div class="bg-white dark:bg-card-dark p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Conversão Média</p>
+<p class="text-2xl font-black">8.42%</p>
+<div class="mt-2 flex items-center gap-1 text-rose-500">
+<span class="material-symbols-outlined text-sm">trending_down</span>
+<span class="text-xs font-bold">-0.8% esta semana</span>
+</div>
+</div>
+<div class="bg-white dark:bg-card-dark p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Pedidos Aprovados</p>
+<p class="text-2xl font-black text-emerald-500">124</p>
+<div class="mt-2 flex items-center gap-1 text-slate-400">
+<span class="text-xs">15 pendentes de aprovação</span>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-card-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2">
+<label class="text-xs font-bold text-slate-500 uppercase">Status:</label>
+<select class="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 rounded-lg text-xs font-semibold focus:ring-primary py-1.5 pl-3 pr-8">
+<option>Todos os Status</option>
+<option>Pendente</option>
+<option>Aprovado</option>
+<option>Pago</option>
+</select>
+</div>
+<div class="flex items-center gap-2">
+<label class="text-xs font-bold text-slate-500 uppercase">Parceiro:</label>
+<select class="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 rounded-lg text-xs font-semibold focus:ring-primary py-1.5 pl-3 pr-8">
+<option>Todos os Parceiros</option>
+<option>Redator Alpha</option>
+<option>Blog de Tech</option>
+<option>Review Hub</option>
+</select>
+</div>
+<button class="flex items-center gap-1 text-xs font-bold text-primary hover:underline px-2">
+<span class="material-symbols-outlined text-sm">filter_alt_off</span>
+                                Limpar Filtros
+                            </button>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg text-xs font-bold transition-colors">
+<span class="material-symbols-outlined text-sm">download</span>
+                                Exportar CSV
+                            </button>
+<button class="flex items-center gap-2 px-3 py-1.5 bg-primary text-white hover:bg-primary/90 rounded-lg text-xs font-bold transition-colors">
+<span class="material-symbols-outlined text-sm">sync</span>
+                                Sincronizar Agora
+                            </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-900/50">
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">Data do Pedido</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">ID de Rastreamento</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">Parceiro</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">ASIN</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">Valor (R$)</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">Comissão</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">Status</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">Ações</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-900/30 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-semibold">12 Mai, 2024</p>
+<p class="text-[10px] text-slate-400">14:32</p>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-mono text-slate-500">amz-tr-99218-br</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-500 flex items-center justify-center text-[10px] font-bold">RA</div>
+<span class="text-sm font-medium">Redator Alpha</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-mono font-bold hover:text-primary cursor-pointer underline decoration-dotted">B08CFSSZMC</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold">R$ 450,00</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-emerald-500">R$ 38,25</span>
+<p class="text-[10px] text-slate-400">8.5%</p>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider status-badge-pago">Pago</span>
+</td>
+<td class="px-6 py-4">
+<button class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-900/30 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-semibold">12 Mai, 2024</p>
+<p class="text-[10px] text-slate-400">13:10</p>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-mono text-slate-500">amz-tr-99155-br</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-500 flex items-center justify-center text-[10px] font-bold">BT</div>
+<span class="text-sm font-medium">Blog de Tech</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-mono font-bold hover:text-primary cursor-pointer underline decoration-dotted">B07XJ8C8F2</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold">R$ 1.299,00</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-emerald-500">R$ 90,93</span>
+<p class="text-[10px] text-slate-400">7.0%</p>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider status-badge-aprovado">Aprovado</span>
+</td>
+<td class="px-6 py-4">
+<button class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-900/30 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-semibold">11 Mai, 2024</p>
+<p class="text-[10px] text-slate-400">18:45</p>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-mono text-slate-500">amz-tr-98821-br</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-500 flex items-center justify-center text-[10px] font-bold">RH</div>
+<span class="text-sm font-medium">Review Hub</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-mono font-bold hover:text-primary cursor-pointer underline decoration-dotted">B09G96TFFG</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold">R$ 89,90</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-emerald-500">R$ 8,09</span>
+<p class="text-[10px] text-slate-400">9.0%</p>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider status-badge-pendente">Pendente</span>
+</td>
+<td class="px-6 py-4">
+<button class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-900/30 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-semibold">11 Mai, 2024</p>
+<p class="text-[10px] text-slate-400">15:20</p>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-mono text-slate-500">amz-tr-98774-br</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-500 flex items-center justify-center text-[10px] font-bold">RA</div>
+<span class="text-sm font-medium">Redator Alpha</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-mono font-bold hover:text-primary cursor-pointer underline decoration-dotted">B08CFSSZMC</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold">R$ 450,00</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-emerald-500">R$ 38,25</span>
+<p class="text-[10px] text-slate-400">8.5%</p>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider status-badge-pago">Pago</span>
+</td>
+<td class="px-6 py-4">
+<button class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<p class="text-xs text-slate-500 font-medium">Mostrando <span class="text-slate-900 dark:text-slate-100 font-bold">1 - 4</span> de <span class="text-slate-900 dark:text-slate-100 font-bold">124</span> resultados</p>
+<div class="flex items-center gap-2">
+<button class="p-1.5 rounded border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="size-8 rounded bg-primary text-white text-xs font-bold">1</button>
+<button class="size-8 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">2</button>
+<button class="size-8 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">3</button>
+<span class="text-slate-400 text-xs">...</span>
+<button class="size-8 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">31</button>
+<button class="p-1.5 rounded border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div class="bg-white dark:bg-card-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<h3 class="font-bold text-sm mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">pie_chart</span>
+                            Participação por Parceiro
+                        </h3>
+<div class="space-y-4">
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-bold">
+<span>Redator Alpha</span>
+<span>42%</span>
+</div>
+<div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 42%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-bold">
+<span>Blog de Tech</span>
+<span>28%</span>
+</div>
+<div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-purple-500" style="width: 28%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-bold">
+<span>Review Hub</span>
+<span>15%</span>
+</div>
+<div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-orange-500" style="width: 15%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-card-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<h3 class="font-bold text-sm mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">shopping_bag</span>
+                            Top ASINs Convertendo
+                        </h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors">
+<div class="flex items-center gap-3">
+<span class="text-xs font-mono font-bold text-slate-400">#1</span>
+<span class="text-sm font-medium">B08CFSSZMC</span>
+</div>
+<span class="text-xs font-bold text-emerald-500">42 Vendas</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors">
+<div class="flex items-center gap-3">
+<span class="text-xs font-mono font-bold text-slate-400">#2</span>
+<span class="text-sm font-medium">B07XJ8C8F2</span>
+</div>
+<span class="text-xs font-bold text-emerald-500">28 Vendas</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors">
+<div class="flex items-center gap-3">
+<span class="text-xs font-mono font-bold text-slate-400">#3</span>
+<span class="text-sm font-medium">B09G96TFFG</span>
+</div>
+<span class="text-xs font-bold text-emerald-500">19 Vendas</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

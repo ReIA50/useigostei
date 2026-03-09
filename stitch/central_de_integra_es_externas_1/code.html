@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Central de Integrações Externas - UseiGostei</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Navbar Component -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-10 py-4 bg-background-light dark:bg-background-dark sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">hub</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]">UseiGostei</h2>
+</div>
+<label class="flex flex-col min-w-40 h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-slate-100 dark:bg-slate-800">
+<div class="text-slate-500 dark:text-slate-400 flex items-center justify-center pl-4">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-transparent focus:ring-0 text-sm font-normal placeholder:text-slate-500" placeholder="Buscar integração..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<nav class="flex items-center gap-8">
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Dashboard</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Produtos</a>
+<a class="text-primary text-sm font-bold border-b-2 border-primary pb-1" href="#">Integrações</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Configurações</a>
+</nav>
+<div class="bg-slate-200 dark:bg-slate-700 rounded-full size-10 border-2 border-primary/20 bg-cover bg-center" data-alt="Avatar circular do usuário administrador" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCgHSmRQkH5QrTo-kPcvgqvWOuc8qE6wrF6eCTUXNJChcfcnDWpVOVzp4IuNpLA9UUpemkPhFICNlqCiNCAy3ZKzeMV8AYNXFOBzPrOJ68UlK72NCnx48n5we-bZB6kUhtKbXYGfPzQAryDqrKxgfZ8ip4RQARYChgz7OOHyqJhmCYecRT25N-15JPlA5Azw28yHsgLqLCHDknbT8yPTTWrB8U6hzZ1Ji8rfKxZOABFLUsDYjXM1u2p-SIsPMDmIINDPExSFuwqWPic')"></div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto w-full px-10 py-8">
+<!-- Header Section -->
+<div class="flex flex-wrap justify-between items-end gap-4 mb-8">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">settings_input_component</span>
+<span class="text-sm font-bold tracking-wider uppercase">Painel Administrativo</span>
+</div>
+<h1 class="text-slate-900 dark:text-white text-4xl font-extrabold leading-tight tracking-tight">Central de Integrações Externas</h1>
+<p class="text-slate-500 dark:text-slate-400 text-lg max-w-2xl">Gerencie e monitore em tempo real suas conexões com plataformas de terceiros, sincronização de dados e logs de erro.</p>
+</div>
+<button class="flex items-center gap-2 cursor-pointer rounded-lg h-12 px-6 bg-primary text-white text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+<span class="material-symbols-outlined">add</span>
+<span>Adicionar Nova Integração</span>
+</button>
+</div>
+<!-- Filter Tabs -->
+<div class="mb-8 border-b border-slate-200 dark:border-slate-800">
+<div class="flex gap-8">
+<a class="flex items-center gap-2 border-b-2 border-primary text-primary pb-4 px-2 font-bold text-sm" href="#">
+<span>Todas</span>
+<span class="bg-primary/10 text-primary text-[10px] px-2 py-0.5 rounded-full">12</span>
+</a>
+<a class="flex items-center gap-2 border-b-2 border-transparent text-slate-500 dark:text-slate-400 pb-4 px-2 hover:text-primary transition-colors text-sm font-bold" href="#">
+<span>Ativas</span>
+<span class="bg-slate-100 dark:bg-slate-800 text-[10px] px-2 py-0.5 rounded-full">8</span>
+</a>
+<a class="flex items-center gap-2 border-b-2 border-transparent text-slate-500 dark:text-slate-400 pb-4 px-2 hover:text-primary transition-colors text-sm font-bold" href="#">
+<span>Com Erro</span>
+<span class="bg-red-500/10 text-red-500 text-[10px] px-2 py-0.5 rounded-full">2</span>
+</a>
+<a class="flex items-center gap-2 border-b-2 border-transparent text-slate-500 dark:text-slate-400 pb-4 px-2 hover:text-primary transition-colors text-sm font-bold" href="#">
+<span>Desconectadas</span>
+<span class="bg-slate-100 dark:bg-slate-800 text-[10px] px-2 py-0.5 rounded-full">2</span>
+</a>
+</div>
+</div>
+<!-- Integration Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Amazon Associates -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col gap-5 hover:border-primary/50 transition-all shadow-sm">
+<div class="flex justify-between items-start">
+<div class="size-12 bg-orange-100 dark:bg-orange-500/10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-orange-600 dark:text-orange-400 text-3xl">shopping_cart</span>
+</div>
+<span class="inline-flex items-center rounded-full bg-emerald-100 dark:bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+<span class="mr-1 h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                        Conectado
+                    </span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Amazon Associates</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Sincronização de catálogo e preços.</p>
+</div>
+<div class="space-y-2 text-xs">
+<div class="flex justify-between">
+<span class="text-slate-500 dark:text-slate-400">Última Sinc:</span>
+<span class="text-slate-700 dark:text-slate-200 font-medium">Há 5 minutos</span>
+</div>
+<div class="flex justify-between">
+<span class="text-slate-500 dark:text-slate-400">Próxima Sinc:</span>
+<span class="text-slate-700 dark:text-slate-200 font-medium">Em 55 minutos</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 mt-auto">
+<div class="flex gap-2">
+<button class="flex-1 bg-primary text-white py-2 rounded-lg text-xs font-bold hover:bg-primary/90">Configurar</button>
+<button class="flex-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 py-2 rounded-lg text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700">Testar</button>
+</div>
+<button class="w-full text-slate-500 hover:text-primary text-xs font-medium py-1">Ver Logs Completos</button>
+</div>
+</div>
+<!-- WordPress -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col gap-5 hover:border-primary/50 transition-all shadow-sm">
+<div class="flex justify-between items-start">
+<div class="size-12 bg-blue-100 dark:bg-blue-500/10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-3xl">article</span>
+</div>
+<span class="inline-flex items-center rounded-full bg-amber-100 dark:bg-amber-500/10 px-2.5 py-0.5 text-xs font-medium text-amber-700 dark:text-amber-400">
+<span class="mr-1 h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                        Aviso
+                    </span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">WordPress CMS</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Publicação automática de conteúdo.</p>
+</div>
+<div class="space-y-2 text-xs">
+<div class="flex justify-between">
+<span class="text-slate-500 dark:text-slate-400">Última Sinc:</span>
+<span class="text-slate-700 dark:text-slate-200 font-medium">Há 1 hora</span>
+</div>
+<div class="flex flex-col gap-1 p-2 bg-amber-50 dark:bg-amber-500/5 rounded-lg border border-amber-200 dark:border-amber-500/20">
+<span class="text-amber-700 dark:text-amber-500 font-bold uppercase text-[9px]">Status Alerta:</span>
+<span class="text-amber-600 dark:text-amber-400 font-medium">Latência de API acima de 2s detectada.</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 mt-auto">
+<div class="flex gap-2">
+<button class="flex-1 bg-primary text-white py-2 rounded-lg text-xs font-bold hover:bg-primary/90">Configurar</button>
+<button class="flex-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 py-2 rounded-lg text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700">Testar</button>
+</div>
+<button class="w-full text-slate-500 hover:text-primary text-xs font-medium py-1">Ver Logs Completos</button>
+</div>
+</div>
+<!-- GA4 -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col gap-5 hover:border-primary/50 transition-all shadow-sm">
+<div class="flex justify-between items-start">
+<div class="size-12 bg-yellow-100 dark:bg-yellow-500/10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-yellow-600 dark:text-yellow-400 text-3xl">query_stats</span>
+</div>
+<span class="inline-flex items-center rounded-full bg-emerald-100 dark:bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+<span class="mr-1 h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                        Conectado
+                    </span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Google Analytics 4</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Eventos de conversão e tráfego.</p>
+</div>
+<div class="space-y-2 text-xs">
+<div class="flex justify-between">
+<span class="text-slate-500 dark:text-slate-400">Última Sinc:</span>
+<span class="text-slate-700 dark:text-slate-200 font-medium">Há 10 minutos</span>
+</div>
+<div class="flex justify-between">
+<span class="text-slate-500 dark:text-slate-400">Eventos Enviados:</span>
+<span class="text-emerald-600 dark:text-emerald-400 font-bold">14,204 hoje</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 mt-auto">
+<div class="flex gap-2">
+<button class="flex-1 bg-primary text-white py-2 rounded-lg text-xs font-bold hover:bg-primary/90">Configurar</button>
+<button class="flex-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 py-2 rounded-lg text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700">Testar</button>
+</div>
+<button class="w-full text-slate-500 hover:text-primary text-xs font-medium py-1">Ver Logs Completos</button>
+</div>
+</div>
+<!-- GTM -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col gap-5 border-red-200 dark:border-red-900/50 shadow-sm ring-1 ring-red-500/20">
+<div class="flex justify-between items-start">
+<div class="size-12 bg-blue-100 dark:bg-blue-500/10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-700 dark:text-blue-300 text-3xl">label</span>
+</div>
+<span class="inline-flex items-center rounded-full bg-red-100 dark:bg-red-500/10 px-2.5 py-0.5 text-xs font-medium text-red-700 dark:text-red-400">
+<span class="mr-1 h-1.5 w-1.5 rounded-full bg-red-500"></span>
+                        Erro
+                    </span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Google Tag Manager</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Injeção de scripts e tags.</p>
+</div>
+<div class="space-y-2 text-xs">
+<div class="flex justify-between">
+<span class="text-slate-500 dark:text-slate-400">Último Erro:</span>
+<span class="text-red-600 dark:text-red-400 font-bold">401 Unauthorized</span>
+</div>
+<div class="flex flex-col gap-1 p-2 bg-red-50 dark:bg-red-500/5 rounded-lg border border-red-200 dark:border-red-500/20">
+<span class="text-red-700 dark:text-red-500 font-bold uppercase text-[9px]">Mensagem de Erro:</span>
+<span class="text-red-600 dark:text-red-400 font-medium">Chave de API expirada ou contêiner inválido.</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 mt-auto">
+<div class="flex gap-2">
+<button class="flex-1 bg-red-600 text-white py-2 rounded-lg text-xs font-bold hover:bg-red-700">Corrigir</button>
+<button class="flex-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 py-2 rounded-lg text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700">Testar</button>
+</div>
+<button class="w-full text-red-500 hover:underline text-xs font-bold py-1">Ver Erros Críticos</button>
+</div>
+</div>
+<!-- n8n -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col gap-5 hover:border-primary/50 transition-all shadow-sm opacity-60">
+<div class="flex justify-between items-start">
+<div class="size-12 bg-red-50 dark:bg-red-900/10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-red-600 dark:text-red-500 text-3xl">account_tree</span>
+</div>
+<span class="inline-flex items-center rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 text-xs font-medium text-slate-600 dark:text-slate-400">
+<span class="mr-1 h-1.5 w-1.5 rounded-full bg-slate-400"></span>
+                        Desconectado
+                    </span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">n8n Automation</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Fluxos de trabalho personalizados.</p>
+</div>
+<div class="space-y-2 text-xs">
+<div class="flex justify-between">
+<span class="text-slate-500 dark:text-slate-400">Última Atividade:</span>
+<span class="text-slate-700 dark:text-slate-200 font-medium">-</span>
+</div>
+<p class="text-slate-500 italic">Esta integração foi desativada manualmente nas configurações globais.</p>
+</div>
+<div class="flex flex-col gap-2 mt-auto">
+<div class="flex gap-2">
+<button class="flex-1 bg-primary/20 text-primary py-2 rounded-lg text-xs font-bold hover:bg-primary/30">Ativar</button>
+<button class="flex-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 py-2 rounded-lg text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700">Configurar</button>
+</div>
+</div>
+</div>
+<!-- GitHub -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col gap-5 hover:border-primary/50 transition-all shadow-sm">
+<div class="flex justify-between items-start">
+<div class="size-12 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-900 dark:text-white text-3xl">terminal</span>
+</div>
+<span class="inline-flex items-center rounded-full bg-emerald-100 dark:bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+<span class="mr-1 h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                        Conectado
+                    </span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">GitHub Webhooks</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Sincronização de deploys e docs.</p>
+</div>
+<div class="space-y-2 text-xs">
+<div class="flex justify-between">
+<span class="text-slate-500 dark:text-slate-400">Última Sinc:</span>
+<span class="text-slate-700 dark:text-slate-200 font-medium">Há 2 horas</span>
+</div>
+<div class="flex justify-between">
+<span class="text-slate-500 dark:text-slate-400">Repositórios:</span>
+<span class="text-slate-700 dark:text-slate-200 font-medium">3 ativos</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 mt-auto">
+<div class="flex gap-2">
+<button class="flex-1 bg-primary text-white py-2 rounded-lg text-xs font-bold hover:bg-primary/90">Configurar</button>
+<button class="flex-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 py-2 rounded-lg text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700">Testar</button>
+</div>
+<button class="w-full text-slate-500 hover:text-primary text-xs font-medium py-1">Ver Logs Completos</button>
+</div>
+</div>
+</div>
+<!-- Footer Help Section -->
+<div class="mt-12 p-6 bg-primary/5 rounded-xl border border-primary/10 flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">help_outline</span>
+</div>
+<div>
+<h4 class="text-slate-900 dark:text-white font-bold">Precisa de ajuda com uma integração?</h4>
+<p class="text-sm text-slate-500 dark:text-slate-400">Consulte nossa documentação técnica para obter os Webhooks e Chaves de API corretas.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-2 text-primary font-bold text-sm border border-primary/20 rounded-lg hover:bg-primary/10 transition-colors">Ver Documentação</button>
+<button class="px-6 py-2 bg-primary text-white font-bold text-sm rounded-lg shadow-lg shadow-primary/20">Falar com Suporte</button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

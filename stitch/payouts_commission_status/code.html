@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Status de Comissões e Pagamentos | Gestão de Afiliados</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-6 lg:px-10 py-3 bg-white dark:bg-background-dark/50 backdrop-blur-md sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-8 bg-primary/10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight">Admin Afiliados</h2>
+</div>
+<div class="hidden md:flex">
+<label class="flex flex-col min-w-40 h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+<div class="text-slate-400 flex items-center justify-center pl-4">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-transparent focus:outline-0 focus:ring-0 placeholder:text-slate-400 px-4 pl-2 text-sm font-normal" placeholder="Buscar parceiros..." value=""/>
+</div>
+</label>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<nav class="hidden lg:flex items-center gap-8">
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Dashboard</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Parceiros</a>
+<a class="text-primary text-sm font-bold border-b-2 border-primary py-5 -mb-5" href="#">Pagamentos</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Configurações</a>
+</nav>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-[20px]">help</span>
+</button>
+</div>
+<div class="bg-slate-200 dark:bg-slate-700 aspect-square bg-cover rounded-full size-10 border border-slate-300 dark:border-slate-600" data-alt="Avatar do usuário" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCFQRxct5Kl28OAcJhqbmM8m9_TYCBWWq2tdph5NB77tKY5heJbnnpA-x-olmrNDf4Scscm9P0u-6xpLQMxrSMsMBeVqxE9VuZ-6YWbes-OmxvXUbvMeTRB5-8FXEnVj52Hkk1eLpeM5DeIMohdlBkc4isH-KUOnPK6EELowg9iVMjrTuJxkEj_CkvUO397HMzTXPNMglW9995TUfvG1LVxXmbVfwwUkeqZQ0krlgvlzAToc4CC82RA0Av93erHIiTcEhtkbkiespDz");'></div>
+</div>
+</header>
+<main class="flex-1 flex flex-col max-w-7xl mx-auto w-full px-4 lg:px-10 py-8">
+<div class="flex flex-wrap justify-between items-end gap-4 mb-8">
+<div class="flex flex-col gap-1">
+<h1 class="text-slate-900 dark:text-white text-3xl font-extrabold leading-tight tracking-tight">Status de Comissões e Pagamentos</h1>
+<p class="text-slate-500 dark:text-slate-400 text-base font-normal">Gestão de Pagamentos e aprovação de repasses financeiros</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center gap-2 rounded-lg h-10 px-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-750 transition-colors">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+<span>Filtros</span>
+</button>
+<button class="flex items-center justify-center gap-2 rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-[20px]">download</span>
+<span>Exportar CSV</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+<div class="flex flex-col gap-3 rounded-xl p-6 bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-semibold uppercase tracking-wider">Pendente Amazon</p>
+<span class="text-primary p-2 bg-primary/10 rounded-lg material-symbols-outlined">pending_actions</span>
+</div>
+<p class="text-slate-900 dark:text-white text-3xl font-bold leading-tight">R$ 12.450,00</p>
+<div class="flex items-center gap-1.5 text-emerald-500 text-sm font-bold">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+<span>+12.4% vs último período</span>
+</div>
+</div>
+<div class="flex flex-col gap-3 rounded-xl p-6 bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-semibold uppercase tracking-wider">Pagamentos Aprovados</p>
+<span class="text-amber-500 p-2 bg-amber-500/10 rounded-lg material-symbols-outlined">verified</span>
+</div>
+<p class="text-slate-900 dark:text-white text-3xl font-bold leading-tight">R$ 8.200,50</p>
+<div class="flex items-center gap-1.5 text-emerald-500 text-sm font-bold">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+<span>+5.2% vs último período</span>
+</div>
+</div>
+<div class="flex flex-col gap-3 rounded-xl p-6 bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-semibold uppercase tracking-wider">Pagamentos Pagos</p>
+<span class="text-emerald-500 p-2 bg-emerald-500/10 rounded-lg material-symbols-outlined">payments</span>
+</div>
+<p class="text-slate-900 dark:text-white text-3xl font-bold leading-tight">R$ 45.120,00</p>
+<div class="flex items-center gap-1.5 text-rose-500 text-sm font-bold">
+<span class="material-symbols-outlined text-[18px]">trending_down</span>
+<span>-2.1% vs último período</span>
+</div>
+</div>
+</div>
+<div class="mb-6">
+<div class="flex border-b border-slate-200 dark:border-slate-800 gap-8 overflow-x-auto no-scrollbar">
+<button class="flex flex-col items-center justify-center border-b-2 border-primary text-primary pb-3 pt-2 font-bold text-sm whitespace-nowrap">
+                        Todos (128)
+                    </button>
+<button class="flex flex-col items-center justify-center border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 pb-3 pt-2 font-bold text-sm whitespace-nowrap transition-colors">
+                        Pendentes (24)
+                    </button>
+<button class="flex flex-col items-center justify-center border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 pb-3 pt-2 font-bold text-sm whitespace-nowrap transition-colors">
+                        Aprovados (12)
+                    </button>
+<button class="flex flex-col items-center justify-center border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 pb-3 pt-2 font-bold text-sm whitespace-nowrap transition-colors">
+                        Pagos (92)
+                    </button>
+</div>
+</div>
+<div class="flex flex-col rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+<th class="px-6 py-4 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Parceiro</th>
+<th class="px-6 py-4 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Período</th>
+<th class="px-6 py-4 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Pedidos Totais</th>
+<th class="px-6 py-4 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider text-right">Valor do Pagamento</th>
+<th class="px-6 py-4 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Método de Pagamento</th>
+<th class="px-6 py-4 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider text-center">Ações</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/20 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+</div>
+<span class="text-slate-900 dark:text-slate-100 font-bold text-sm">Tech Reviewers Pro</span>
+</div>
+</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-400 text-sm">Out 2023</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-400 text-sm">1.240</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<span class="text-slate-900 dark:text-white font-bold text-sm">R$ 1.500,00</span>
+<div class="relative group/tooltip">
+<span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-help text-[18px]">info</span>
+<div class="absolute right-0 bottom-full mb-2 hidden group-hover/tooltip:block w-48 p-3 bg-slate-900 text-white text-xs rounded-lg shadow-xl z-10 text-left">
+<p class="font-bold mb-1">Memória de Cálculo:</p>
+<ul class="space-y-1 text-slate-300">
+<li>• Comiss. Amazon: R$ 12.500</li>
+<li>• Taxa de Split: 12%</li>
+<li>• Taxa Admin: -R$ 0</li>
+</ul>
+<div class="absolute bottom-[-6px] right-2 w-3 h-3 bg-slate-900 rotate-45"></div>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-500 border border-amber-500/20">
+                                        Pendente
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400 text-sm">
+<span class="material-symbols-outlined text-[18px]">account_balance</span>
+                                        Transferência Bancária
+                                    </div>
+</td>
+<td class="px-6 py-4">
+<button class="w-full flex items-center justify-center rounded-lg h-8 px-3 bg-primary text-white text-xs font-bold hover:bg-primary/90 transition-colors">
+                                        Aprovar
+                                    </button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/20 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">local_mall</span>
+</div>
+<span class="text-slate-900 dark:text-slate-100 font-bold text-sm">Eco Deals Network</span>
+</div>
+</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-400 text-sm">Out 2023</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-400 text-sm">850</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<span class="text-slate-900 dark:text-white font-bold text-sm">R$ 920,00</span>
+<span class="material-symbols-outlined text-slate-400 text-[18px] opacity-50">info</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-primary/10 text-primary border border-primary/20">
+                                        Aprovado
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400 text-sm">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+                                        PayPal
+                                    </div>
+</td>
+<td class="px-6 py-4">
+<button class="w-full flex items-center justify-center rounded-lg h-8 px-3 bg-emerald-500 text-white text-xs font-bold hover:bg-emerald-600 transition-colors">
+                                        Marcar como Pago
+                                    </button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/20 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">devices</span>
+</div>
+<span class="text-slate-900 dark:text-slate-100 font-bold text-sm">Gadget Central</span>
+</div>
+</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-400 text-sm">Set 2023</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-400 text-sm">2.100</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<span class="text-slate-900 dark:text-white font-bold text-sm">R$ 3.150,00</span>
+<span class="material-symbols-outlined text-slate-400 text-[18px] opacity-50">info</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                                        Pago
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400 text-sm">
+<span class="material-symbols-outlined text-[18px]">currency_exchange</span>
+                                        Payoneer
+                                    </div>
+</td>
+<td class="px-6 py-4">
+<button class="w-full flex items-center justify-center rounded-lg h-8 px-3 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                                        Ver Detalhes
+                                    </button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/20 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">brush</span>
+</div>
+<span class="text-slate-900 dark:text-slate-100 font-bold text-sm">Home &amp; Decor Hub</span>
+</div>
+</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-400 text-sm">Out 2023</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-400 text-sm">560</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<span class="text-slate-900 dark:text-white font-bold text-sm">R$ 480,25</span>
+<span class="material-symbols-outlined text-slate-400 text-[18px] opacity-50">info</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-500 border border-amber-500/20">
+                                        Pendente
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400 text-sm">
+<span class="material-symbols-outlined text-[18px]">account_balance</span>
+                                        Transferência Bancária
+                                    </div>
+</td>
+<td class="px-6 py-4">
+<button class="w-full flex items-center justify-center rounded-lg h-8 px-3 bg-primary text-white text-xs font-bold hover:bg-primary/90 transition-colors">
+                                        Aprovar
+                                    </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/30">
+<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Mostrando 1 a 4 de 128 resultados</p>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-8 w-8 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-8 w-8 border border-slate-200 dark:border-slate-700 bg-primary text-white text-xs font-bold">1</button>
+<button class="flex items-center justify-center rounded-lg h-8 w-8 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold">2</button>
+<button class="flex items-center justify-center rounded-lg h-8 w-8 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold">3</button>
+<button class="flex items-center justify-center rounded-lg h-8 w-8 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+
+</body></html>
