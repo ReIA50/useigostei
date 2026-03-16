@@ -11,7 +11,7 @@ def _map_partner_from_db(partner: dict) -> dict:
         "slug": partner.get("slug") or "pending-slug",
         "contact_email": partner.get("contact_email") or "pending@example.com",
         "website": partner.get("website"),
-        "commission_percent": float(partner.get("commission_percent") or 0) * 100.0,
+        "commission_rate": float(partner.get("commission_percent") or 0),
         "status": partner.get("status") or "active",
     }
 
@@ -50,12 +50,16 @@ async def create_partner(data: PartnerCreate) -> dict:
     dump = data.model_dump()
     db_data = {
         "name": dump.get("name"),
+        "slug": dump.get("slug"),
         "tracking_id": dump.get("tracking_id"),
+        "contact_email": dump.get("contact_email"),
         "website": dump.get("website"),
-        "commission_percent": (dump.get("commission_percent") or 0) / 100.0,
-        "status": dump.get("status") or "active",
+        "commission_percent": dump.get("commission_rate") or 0.05,
+        "status": "active",
     }
     result = supabase.table("partners").insert(db_data).execute()
+    if not result.data:
+        raise Exception("Failed to create partner")
     return _map_partner_from_db(result.data[0])
 
 
@@ -66,8 +70,9 @@ async def update_partner(partner_id: str, data: PartnerUpdate) -> dict:
     if "name" in dump: db_data["name"] = dump["name"]
     if "tracking_id" in dump: db_data["tracking_id"] = dump["tracking_id"]
     if "website" in dump: db_data["website"] = dump["website"]
-    if "commission_percent" in dump: db_data["commission_percent"] = (dump["commission_percent"] or 0) / 100.0
+    if "commission_rate" in dump: db_data["commission_percent"] = dump["commission_rate"]
     if "status" in dump: db_data["status"] = dump["status"]
+    if "contact_email" in dump: db_data["contact_email"] = dump["contact_email"]
 
     result = supabase.table("partners").update(db_data).eq("id", partner_id).execute()
     return _map_partner_from_db(result.data[0]) if result.data else {}

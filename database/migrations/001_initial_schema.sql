@@ -302,4 +302,8 @@ CREATE POLICY "Service role full access on router_rules" ON router_rules FOR ALL
 CREATE POLICY "Service role full access on integrations" ON integrations FOR ALL USING (true) WITH CHECK (true);
 
 -- Campaigns: service role full access
-CREATE POLICY "Service role full access on campaigns" ON campaigns FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Service role full access on campaigns"
+ON campaigns
+FOR ALL
+USING (true)
+WITH CHECK (true);

@@ -98,7 +98,7 @@ export default function ReportsPage() {
                         <CardTitle className="text-white text-base">Instruções de Importação</CardTitle>
                     </CardHeader>
                     <CardContent className="text-slate-400 text-sm space-y-4">
-                        <p>1. No Amazon Associates, vá em <strong>Relatórios</strong> > <strong>Ganhos</strong>.</p>
+                        <p>1. No Amazon Associates, vá em <strong>Relatórios</strong> {">"} <strong>Ganhos</strong>.</p>
                         <p>2. Selecione o período e clique em <strong>Download Report (CSV)</strong>.</p>
                         <p>3. Certifique-se de que o arquivo contém a coluna <strong>Tracking ID</strong>.</p>
                         <p>4. O sistema irá reconciliar automaticamente os Tracking IDs com seus parceiros.</p>

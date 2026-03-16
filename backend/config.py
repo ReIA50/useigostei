@@ -9,9 +9,10 @@ class Settings(BaseSettings):
     default_tracking_id: str = "useigostei-20"
     amazon_base_url: str = "https://www.amazon.com.br/dp"
     cors_origins: str = "http://localhost:3000"
+    dev: bool = True
     debug: bool = True
 
-    model_config = {"env_file": ".env", "env_file_encoding": "utf-8"}
+    model_config = {"env_file": ".env", "env_file_encoding": "utf-8", "extra": "ignore"}
 
 
 @lru_cache
