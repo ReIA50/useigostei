@@ -23,6 +23,14 @@ async def get_product(product_id: str):
     return product
 
 
+@router.get("/slug/{slug}")
+async def get_product_by_slug(slug: str):
+    product = await service.get_product_by_slug(slug)
+    if not product:
+        raise HTTPException(status_code=404, detail="Article not found")
+    return product
+
+
 @router.post("")
 async def create_product(payload: ProductCreate, request: Request):
     if request.state.user_role != "admin":

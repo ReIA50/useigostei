@@ -1,0 +1,22 @@
+## OPENAI
+
+OPENAI_API_KEY=SUA_CHAVE_AQUI
+
+## WORDPRESS
+
+WP_SITE_URL= https://useigostei.com/
+WP_USER= SEU_USUARIO
+WP_APP_PASSWORD=SUA_SENHA_AQUI
+
+## PLANILHA GSHEETS
+
+GSHEET_ID=1GuJcRU0b-jjgxAhwvmYYFyr3jotNs7X66g0aoT3kSoQ
+GOOGLE_SERVICE_ACCOUNT=n8n-bot@automacao-seo.iam.gserviceaccount.com
+
+{
+ "type": "service_account",
+ "project_id": "automacao-seo",
+ "private_key_id": "...",
+ "private_key": "...",
+ "client_email": "n8n-bot@automacao-seo.iam.gserviceaccount.com"
+}

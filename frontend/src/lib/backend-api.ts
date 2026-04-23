@@ -57,3 +57,40 @@ export async function backendFetch(path: string, options: RequestInit = {}) {
         return response.json();
     }
 }
+export async function publicBackendFetch(path: string, options: RequestInit = {}) {
+    const isServer = typeof window === "undefined";
+
+    if (isServer) {
+        const url = `${BACKEND_URL}${path.startsWith("/") ? "" : "/"}${path}`;
+        const response = await fetch(url, {
+            ...options,
+        });
+
+        if (!response.ok) {
+            const errorBody = await response.json().catch(() => ({}));
+            const error = new Error(errorBody.detail || `Backend error: ${response.status}`);
+            (error as any).status = response.status;
+            throw error;
+        }
+
+        return response.json();
+    } else {
+        // CLIENT SIDE: Call via Next.js proxy
+        const proxyPath = path.startsWith("/api/") 
+            ? path.replace("/api/", "/api/proxy/") 
+            : `/api/proxy${path.startsWith("/") ? "" : "/"}${path}`;
+        
+        const response = await fetch(proxyPath, {
+            ...options,
+        });
+
+        if (!response.ok) {
+            const errorBody = await response.json().catch(() => ({}));
+            const error = new Error(errorBody.detail || `Proxy error: ${response.status}`);
+            (error as any).status = response.status;
+            throw error;
+        }
+
+        return response.json();
+    }
+}

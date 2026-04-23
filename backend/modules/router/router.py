@@ -36,8 +36,19 @@ async def redirect_to_amazon(
     tracking_id = settings.default_tracking_id
     source = "default"
 
+    # 0. Check for X-Partner-Id header (common in Reverse Proxy integrations)
+    header_partner_id = request.headers.get("x-partner-id")
+    if header_partner_id:
+        # We assume this is the partner's internal ID or tracking ID
+        result = supabase.table("partners").select("id, tracking_id").or_(f"id.eq.{header_partner_id},tracking_id.eq.{header_partner_id}").eq("status", "active").limit(1).execute()
+        if result.data:
+            partner_id = result.data[0]["id"]
+            tracking_id = result.data[0]["tracking_id"]
+            source = "proxy_header"
+            print(f"[LOG][PartnerLookup] Resolved by Proxy Header: {tracking_id}")
+
     # 1. Resolve partner by tracking_id (ref param)
-    if ref:
+    if not partner_id and ref:
         partner = await get_partner_by_tracking_id(ref)
         if partner:
             partner_id = partner["id"]

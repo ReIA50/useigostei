@@ -32,6 +32,11 @@ async def get_product_by_asin(asin: str) -> dict | None:
     return _map_product_from_db(result.data[0]) if result.data else None
 
 
+async def get_product_by_slug(slug: str) -> dict | None:
+    result = supabase.table("products").select("*").eq("slug", slug).limit(1).execute()
+    return _map_product_from_db(result.data[0]) if result.data else None
+
+
 async def create_product(data: ProductCreate) -> dict:
     dump = data.model_dump()
     db_data = {k: v for k, v in dump.items() if k != "status"}

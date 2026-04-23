@@ -1,0 +1,238 @@
+{
+  "name": "UseiGostei - Gerador de Artigos SEO",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        380,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "sheetId": "1GuJcRU0b-jjgxAhwvmYYFyr3jotNs7X66g0aoT3kSoQ",
+        "range": "produtos",
+        "filters": {
+          "conditions": [
+            {
+              "key": "status",
+              "operation": "equal",
+              "value": "novo"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "gsheet-read",
+      "name": "Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        600,
+        240
+      ],
+      "credentials": {
+        "googleApi": {
+          "id": "google-service-account-id"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "={{$json}}",
+        "options": {}
+      },
+      "id": "split-items",
+      "name": "Split Out",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        820,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://r.jina.ai/https://www.amazon.com.br/s?k={{ $json.keyword }}",
+        "options": {}
+      },
+      "id": "jina-scraper",
+      "name": "HTTP Request (Jina)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        1040,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Use as informações abaixo extraídas da Amazon:\n\n{{ $node[\"HTTP Request (Jina)\"].json[\"data\"] }}\n\nProduto pesquisado:\n{{ $node[\"Split Out\"].json[\"keyword\"] }}\n\nCrie um review SEO profissional para blog afiliado.\n\nRequisitos:\n\n- mínimo 1200 palavras\n- estrutura SEO\n- H1 H2 H3\n- ficha técnica\n- prós e contras\n- perguntas frequentes\n- CTA\n\nLinks afiliados:\n\nAmazon:\n{{ $node[\"Split Out\"].json[\"link_amz\"] }}\n\nMercado Livre:\n{{ $node[\"Split Out\"].json[\"link_ml\"] }}\n\nNunca exponha URLs.\nUse sempre texto âncora.\n\nParágrafos curtos.\n\nFormato Markdown.",
+        "options": {}
+      },
+      "id": "ai-agent",
+      "name": "AI Agent",
+      "type": "n8n-nodes-base.aiAgent",
+      "typeVersion": 1,
+      "position": [
+        1260,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "options": {}
+      },
+      "id": "openai-model",
+      "name": "OpenAI Chat Model",
+      "type": "n8n-nodes-base.toolOpenAiChatModel",
+      "typeVersion": 1,
+      "position": [
+        1260,
+        440
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "openai-api-key-id"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const showdown = require('showdown');\nconst converter = new showdown.Converter();\nconst markdown = items[0].json.output || items[0].json.text;\nitems[0].json.html_content = converter.makeHtml(markdown);\nreturn items;"
+      },
+      "id": "markdown-to-html",
+      "name": "Markdown to HTML",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1480,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://useigostei.com/wp-json/wp/v2/posts",
+        "authentication": "basicAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "title",
+              "value": "={{ $node[\"Split Out\"].json[\"keyword\"] }} vale a pena?"
+            },
+            {
+              "name": "content",
+              "value": "={{ $json[\"html_content\"] }}"
+            },
+            {
+              "name": "status",
+              "value": "draft"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "wp-publish",
+      "name": "WordPress Publish",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        1700,
+        240
+      ],
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "wordpress-basic-auth-id"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request (Jina)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request (Jina)": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Markdown to HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Markdown to HTML": {
+      "main": [
+        [
+          {
+            "node": "WordPress Publish",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
