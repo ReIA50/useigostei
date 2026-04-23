@@ -10,6 +10,7 @@ from modules.router.router import router as go_router
 from modules.clicks.router import router as clicks_router
 from modules.reports_amazon.router import router as reports_router
 from modules.payouts.router import router as payouts_router
+from modules.dashboard.router import router as dashboard_router
 # from modules.audit.router import router as audit_router
 # from modules.integrations.router import router as integrations_router
 
@@ -41,6 +42,7 @@ app.include_router(go_router)
 app.include_router(clicks_router)
 app.include_router(reports_router)
 app.include_router(payouts_router)
+app.include_router(dashboard_router)
 
 
 @app.get("/health")

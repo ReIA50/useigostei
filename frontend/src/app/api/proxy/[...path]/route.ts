@@ -29,13 +29,11 @@ async function handleRequest(
 
     // Support for "Admin Debug" mode if not logged in
     if (!session.isLoggedIn) {
-        session = {
-            userId: "debug-admin-id",
-            email: "admin@useigostei.com.br",
-            role: "admin",
-            name: "Admin Debug",
-            isLoggedIn: true,
-        };
+        session.userId = "debug-admin-id";
+        session.email = "admin@useigostei.com.br";
+        session.role = "admin";
+        session.name = "Admin Debug";
+        session.isLoggedIn = true;
     }
 
     const path = params.path.join("/");
